@@ -1,0 +1,9 @@
+ if(i===5){
+  const done=v.result!=='open',yes=v.result==='activated',hold=v.source==='unresolved',ok=qualifies(v);
+  const title=done?(yes?'The service is now owed.':'The promises have lapsed.'):hold?'Two records disagree.':v.source==='checked'?'The cutoff record is ready.':ok?'Enough for now.':'The condition is still open.';
+  const verdict=done?(yes?'Met at cutoff':'Released'):hold?'Unverified':ok?'Met':'Below target';
+  const next=done?(yes?'The organization must now provide a year of service. Each buyer keeps the terms they accepted. Collections, delivery and renewals still need evidence.':'The agreed condition was never established in time. No buyer owes a payment. Any held funds need a separate, confirmed return.'):hold?'A previously positive result is unsafe to rely on. The agreed independent reviewer must reconcile the cutoff record or let the commitments lapse at the fallback deadline.':v.source==='checked'?'The reviewer has established which commitments counted at the deadline. The authorized service manager can apply that result.':'The organization already has authority to offer this service if the condition is met at the cutoff. Until then, buyers can withdraw under the sample terms.';
+  return brief('Venture office · Conditional subscriptions',title,'Several buyers will jointly fund a year of workflow upgrade checks if eligible commitments reach €12,000. Each wants to keep its own price private.',next,
+   card('Buyer view · Example result','One year of support',line('Funding condition',verdict)+line('Your commitment',done?(yes?'In force':'Released'):'Conditional')+line('Other buyers’ terms','Private')+line('Service',done?(yes?'Owed':'Not activated'):hold?'Decision held':'Conditional'),
+   'An independent administrator could attest to the result. A private proof could limit disclosure if buyers want to verify the calculation. Both rely on credible inputs. No proof is generated here.'));
+ }

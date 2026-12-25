@@ -1,0 +1,456 @@
+{
+  "items": [
+    {
+      "name": "Find the exact child run",
+      "area": "Production support",
+      "signal": "2 requests",
+      "title": "Which of the five runs was it?",
+      "why": "During an incident, support teams may have to match IDs across several logs. Every company can test the same question with its own example. This is the strongest first experiment because the time and the correctness of the answer are both measurable.",
+      "req": [
+        [
+          "sI121",
+          "Wants to drill down from a parent instance through its children, including multiple levels."
+        ],
+        [
+          "I7398",
+          "A loop dispatches the same workflow five times. The user needs to identify the instance created by iteration three."
+        ]
+      ],
+      "who": "The operations lead at a company running order, claims or document processing in Elsa.",
+      "offer": "Open a parent run, pick a dispatch and jump to the exact child run. Show its status and a way back. If the records cannot establish a unique link, say so. No guessing from a shared correlation ID, automatic retries or changes to the workflow.",
+      "test": "Reconstruct five dispatches from a redacted incident. Ask a second operator to find the third child with today’s tools and with a hand-prepared list. Measure time, wrong matches and whether a developer was needed.",
+      "risk": "Stop if their current viewer already answers it, or if their stored evidence cannot distinguish the launches. Extra recording for future runs would change the scope.",
+      "now": "Elsa records parent information on dispatch, and React Studio has a link back to the parent. The useful addition is navigation in the other direction with evidence for a specific dispatch. A parent ID alone cannot distinguish five iterations.",
+      "refs": [
+        [
+          "Dispatch implementation",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Runtime/Activities/DispatchWorkflow.cs#L144"
+        ],
+        [
+          "Parent link in React Studio",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowInstances/Client/components/instance-details.tsx#L63"
+        ],
+        [
+          "Instance list filters",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Api/Endpoints/WorkflowInstances/List/Models.cs#L8"
+        ]
+      ],
+      "foot": "The earlier “Why is this workflow still waiting?” concept is broader. This is the part with direct requests. The two authors did not request an automatic diagnosis.",
+      "n": 1,
+      "sources": [
+        {
+          "id": "sI121",
+          "repo": "elsa-studio",
+          "link": "https://github.com/elsa-workflows/elsa-studio/issues/121",
+          "name": "RainerAtSpirit",
+          "date": "2024-01-25",
+          "type": "Issue",
+          "number": 121,
+          "text": "Wants to drill down from a parent instance through its children, including multiple levels."
+        },
+        {
+          "id": "I7398",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/issues/7398",
+          "name": "EvanGinsberg",
+          "date": "2026-04-17",
+          "type": "Issue",
+          "number": 7398,
+          "text": "A loop dispatches the same workflow five times. The user needs to identify the instance created by iteration three."
+        }
+      ]
+    },
+    {
+      "name": "Show which workflows a change affects",
+      "area": "Release management",
+      "signal": "2 requests",
+      "title": "Can we change the shared approval workflow?",
+      "why": "Teams that reuse workflow definitions face the same release risk. One requester described keeping a dependency list by hand. That makes the value of replacing it straightforward to test.",
+      "req": [
+        [
+          "I4240",
+          "Wants a list of workflows consuming a sub-workflow, including the versions used."
+        ],
+        [
+          "I9284",
+          "Maintains a manual list in the workflow description and asks for current, clickable references before editing or deleting a workflow."
+        ]
+      ],
+      "who": "An engineering lead responsible for releasing shared workflows used by several product teams.",
+      "offer": "In Elsa 3 Blazor Studio, show the direct consumers of one reusable workflow, link to each caller and identify the target version where it can be verified. Distinguish published and draft callers. Explicitly flag gaps in coverage.",
+      "test": "Ask the team to predict which callers a real change affects. Compare their list with a manually checked report and with the existing API or React view. Look for an overlooked consumer or a substantial reduction in review time.",
+      "risk": "Do not sell another graph to a team already covered by React Studio. Never turn an incomplete scan into a guarantee that deletion is safe.",
+      "now": "Core already exposes recursive consumer IDs. React Studio can trace Dispatch and Execute calls with literal targets. A useful first scope is the remaining version and navigation work for Blazor users. Verify the supported reference types before quoting.",
+      "refs": [
+        [
+          "Existing consumers API",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Api/Endpoints/WorkflowDefinitions/Consumers/Endpoint.cs#L15"
+        ],
+        [
+          "React call graph",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/components/call-context/use-call-context.ts#L31"
+        ],
+        [
+          "Limits of static discovery",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/call-graph/edge-extractor.ts#L10"
+        ]
+      ],
+      "foot": "GitHub labels the earlier author as an organization member. These are two separately written requests, with no evidence of two independent purchasing departments.",
+      "n": 2,
+      "sources": [
+        {
+          "id": "I4240",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/issues/4240",
+          "name": "MariusVuscanNx",
+          "date": "2023-07-13",
+          "type": "Issue",
+          "number": 4240,
+          "text": "Wants a list of workflows consuming a sub-workflow, including the versions used."
+        },
+        {
+          "id": "I9284",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/issues/9284",
+          "name": "pamkmd",
+          "date": "2026-11-19",
+          "type": "Issue",
+          "number": 9284,
+          "text": "Maintains a manual list in the workflow description and asks for current, clickable references before editing or deleting a workflow."
+        }
+      ]
+    },
+    {
+      "name": "Choose available activities by tenant or role",
+      "area": "Embedded Studio",
+      "signal": "2 requests",
+      "title": "Can each customer see just the tools they use?",
+      "why": "Software vendors embedding Elsa can use a common configuration instead of maintaining separate designer customizations for different customers.",
+      "req": [
+        [
+          "sI584",
+          "Asks for tenant and developer-group control over the activities displayed in Studio, with different integration sets for different customers."
+        ],
+        [
+          "D6414",
+          "Wants the activity list returned to each user to depend on their permissions or context."
+        ]
+      ],
+      "who": "The product lead at a SaaS vendor embedding Studio for several customer groups.",
+      "offer": "Let an administrator assign an activity list to a tenant or role, preview it as that audience and check the same result in the designer’s search and picker. An existing workflow must still open without silently losing activities.",
+      "test": "Ask for two redacted activity lists and the last customization they had to maintain. Show two paper versions of the same designer. Ask which customization they could retire and who pays to maintain it.",
+      "risk": "Visibility and execution authorization are different requirements. If the buyer needs enforcement on import, publish or execution, scope that separately. A hidden menu item provides no such guarantee.",
+      "now": "The Blazor picker already filters for browsable activities. The proposed addition is an administrator-managed policy for different audiences. The discussion author later reported completion, so reconfirm the need.",
+      "refs": [
+        [
+          "Activity picker",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows/ActivityPickers/Accordion/ActivityPicker.razor.cs#L50"
+        ],
+        [
+          "Browsable filter",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows.Core/Domain/Extensions/ActivityRegistryExtensions.cs#L10"
+        ],
+        [
+          "Discussion follow-up",
+          "https://github.com/elsa-workflows/elsa-core/discussions/6414#discussioncomment-12638781"
+        ]
+      ],
+      "foot": "I excluded a third person’s follow-up about availability in Studio #584 and both copies of a related request to hide all default activities.",
+      "more": [
+        [
+          "Follow-up in Studio #584",
+          "https://github.com/elsa-workflows/elsa-studio/issues/584#issuecomment-3379847376"
+        ],
+        [
+          "Related custom-only request",
+          "https://github.com/elsa-workflows/elsa-core/discussions/6953"
+        ]
+      ],
+      "n": 3,
+      "sources": [
+        {
+          "id": "sI584",
+          "repo": "elsa-studio",
+          "link": "https://github.com/elsa-workflows/elsa-studio/issues/584",
+          "name": "battalarif",
+          "date": "2025-08-22",
+          "type": "Issue",
+          "number": 584,
+          "text": "Asks for tenant and developer-group control over the activities displayed in Studio, with different integration sets for different customers."
+        },
+        {
+          "id": "D6414",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/discussions/6414",
+          "name": "amTrinh",
+          "date": "2025-02-17",
+          "type": "Discussion",
+          "number": 6414,
+          "text": "Wants the activity list returned to each user to depend on their permissions or context."
+        }
+      ]
+    },
+    {
+      "name": "Configure linked dropdowns in Studio",
+      "area": "Custom activities",
+      "signal": "4 requests",
+      "title": "Choose a production line, then pick one of its sensors.",
+      "why": "This has the most separate requests in the shortlist. Funding depends on how often a team repeats the work. Someone with only one cascading dropdown may be perfectly happy with a code example.",
+      "req": [
+        [
+          "I4037",
+          "Describes production lines and sensors, with choices in one field determined by another."
+        ],
+        [
+          "D5641",
+          "Wants the first dropdown to trigger an API lookup for the second."
+        ],
+        [
+          "sD610",
+          "Asks how to create cascading and searchable dropdowns in the designer."
+        ],
+        [
+          "D7322",
+          "Wants the options provider for one property to depend on a sibling value."
+        ]
+      ],
+      "who": "An integration team maintaining a library of custom Elsa activities for business users.",
+      "offer": "Configure a linked pair of fields using an approved options provider. Refresh the second list when the first value changes and warn when the previous choice becomes invalid. Start with two fields on the same activity.",
+      "test": "First show the existing refresh example. Then ask how many activities need the same pattern and how much custom code a standard configuration would actually replace.",
+      "risk": "Drop the proposal if the existing handler and a short guide solve the problem. The four authors asked for the behavior. A reusable configuration is our proposed way of delivering it.",
+      "now": "The maintainer describes a supported code-based refresh pattern. Stock configuration and writing a custom handler are different experiences. Test the value of removing that repeated work.",
+      "refs": [
+        [
+          "Supported option refresh",
+          "https://github.com/elsa-workflows/elsa-core/discussions/7322#discussioncomment-17197867"
+        ],
+        [
+          "Stock editor caveat",
+          "https://github.com/elsa-workflows/elsa-core/discussions/7144#discussioncomment-17384600"
+        ],
+        [
+          "UI handler example",
+          "https://github.com/elsa-workflows/elsa-core/discussions/6914#discussioncomment-17818818"
+        ]
+      ],
+      "foot": "The two questions by leostone68 in #5641 and #5666 count once. The request by repulse3 was answered. These posts show how often the question has come up. Current demand is still unknown.",
+      "n": 4,
+      "sources": [
+        {
+          "id": "I4037",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/issues/4037",
+          "name": "truthz03",
+          "date": "2023-05-12",
+          "type": "Issue",
+          "number": 4037,
+          "text": "Describes production lines and sensors, with choices in one field determined by another."
+        },
+        {
+          "id": "D5641",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/discussions/5641",
+          "name": "leostone68",
+          "date": "2024-06-20",
+          "type": "Discussion",
+          "number": 5641,
+          "text": "Wants the first dropdown to trigger an API lookup for the second."
+        },
+        {
+          "id": "sD610",
+          "repo": "elsa-studio",
+          "link": "https://github.com/elsa-workflows/elsa-studio/discussions/610",
+          "name": "Suhail-Ismail",
+          "date": "2025-09-28",
+          "type": "Discussion",
+          "number": 610,
+          "text": "Asks how to create cascading and searchable dropdowns in the designer."
+        },
+        {
+          "id": "D7322",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/discussions/7322",
+          "name": "repulse3",
+          "date": "2026-02-24",
+          "type": "Discussion",
+          "number": 7322,
+          "text": "Wants the options provider for one property to depend on a sibling value."
+        }
+      ]
+    },
+    {
+      "name": "Install approved activity packages from a feed",
+      "area": "Platform operations",
+      "signal": "3 requests",
+      "title": "Can we update our custom activities without rebuilding the host?",
+      "why": "Multiple operators could share the cost of a repeatable installation process. A buyer may value fewer host releases, but compatibility, support and overlap with the roadmap make this the costliest idea to validate.",
+      "req": [
+        [
+          "I7310",
+          "Wants a low-maintenance way to install custom modules on a managed or self-managed Elsa server."
+        ],
+        [
+          "D6390",
+          "Describes a stable server with frequently updated custom activities from a NuGet feed."
+        ],
+        [
+          "D3158",
+          "Proposes a searchable repository for installing third-party activities. This is an older, 2022 request."
+        ]
+      ],
+      "who": "An integrator or internal platform team responsible for deploying Elsa extensions across installations.",
+      "offer": "For one supported Elsa 3 host, list approved packages from one private feed, select a specific version and verify the installed activities in a test environment after a controlled restart.",
+      "test": "Walk through the last three activity releases with an operator. Compare today’s packaging steps and the current modular host with the proposed process. Ask which host rebuilds and handoffs would disappear.",
+      "risk": "Stop if existing package tooling or the planned upgrade already covers it. Exclude a public marketplace, arbitrary uploads, live upgrades, automatic rollback and migration of in-flight instances.",
+      "now": "The modular server already loads configured directory feeds. The roadmap and a maintainer reply distinguish this from a complete managed installation experience. Confirm the customer’s edition and planned upgrade path first.",
+      "refs": [
+        [
+          "Modular host",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/apps/Elsa.ModularServer.Web/Program.cs#L61"
+        ],
+        [
+          "Maintainer’s scope check",
+          "https://github.com/elsa-workflows/elsa-core/discussions/6390#discussioncomment-18153909"
+        ],
+        [
+          "Marketplace direction",
+          "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/ROADMAP.md#L197"
+        ]
+      ],
+      "foot": "The private-feed restriction and controlled restart are proposed limits. The three authors differ on discovery, updating and hosting. They have not endorsed one package-management specification.",
+      "n": 5,
+      "sources": [
+        {
+          "id": "I7310",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/issues/7310",
+          "name": "Marius-Vuscan",
+          "date": "2026-02-19",
+          "type": "Issue",
+          "number": 7310,
+          "text": "Wants a low-maintenance way to install custom modules on a managed or self-managed Elsa server."
+        },
+        {
+          "id": "D6390",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/discussions/6390",
+          "name": "jakenuts",
+          "date": "2025-02-07",
+          "type": "Discussion",
+          "number": 6390,
+          "text": "Describes a stable server with frequently updated custom activities from a NuGet feed."
+        },
+        {
+          "id": "D3158",
+          "repo": "elsa-core",
+          "link": "https://github.com/elsa-workflows/elsa-core/discussions/3158",
+          "name": "johnwc",
+          "date": "2022-06-24",
+          "type": "Discussion",
+          "number": 3158,
+          "text": "Proposes a searchable repository for installing third-party activities. This is an older, 2022 request."
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "elsa-core": [
+      4125,
+      1294
+    ],
+    "elsa-studio": [
+      473,
+      87
+    ],
+    "elsa-foundation": [
+      2818,
+      2
+    ],
+    "elsa-extensions": [
+      129,
+      0
+    ],
+    "elsa-foundation-studio": [
+      222,
+      0
+    ],
+    "elsa-guides": [
+      40,
+      10
+    ],
+    "elsa-hub": [
+      74,
+      0
+    ],
+    "elsa-copilot": [
+      42,
+      1
+    ]
+  },
+  "exclusions": [
+    [
+      "A general “stuck workflow” detector",
+      "Several incident reports describe different runtime faults. Those reports alone do not establish demand for a single diagnostic product. Start with the specific parent-to-child lookup.",
+      [
+        [
+          "Example incident",
+          "https://github.com/elsa-workflows/elsa-core/issues/7397"
+        ],
+        [
+          "Closed fault report",
+          "https://github.com/elsa-workflows/elsa-core/issues/9250"
+        ]
+      ]
+    ],
+    [
+      "Workflow OpenAPI and diagram export",
+      "Elsa 3 maintainers already describe workflow OpenAPI support and delivery of diagram export. A separate Elsa 4 request must be assessed against that version.",
+      [
+        [
+          "OpenAPI in Elsa 3",
+          "https://github.com/elsa-workflows/elsa-core/discussions/6367#discussioncomment-18180720"
+        ],
+        [
+          "Diagram export",
+          "https://github.com/elsa-workflows/elsa-studio/issues/585#issuecomment-5572577599"
+        ],
+        [
+          "Elsa 4 request",
+          "https://github.com/elsa-workflows/elsa-foundation/issues/3974"
+        ]
+      ]
+    ],
+    [
+      "Folders, tags and a human task inbox",
+      "There are genuine repeated requests here. Foundation already records completed work on these capabilities. Establish a specific unmet deployment need before commissioning a separate Elsa 3 edition.",
+      [
+        [
+          "Folders and tags",
+          "https://github.com/elsa-workflows/elsa-foundation/issues/3500"
+        ],
+        [
+          "User tasks and inbox",
+          "https://github.com/elsa-workflows/elsa-foundation/issues/3688"
+        ]
+      ]
+    ],
+    [
+      "Remember my workflow list and show recent edits",
+      "A credible smaller alternative. Rows per page, persisted sorting and last-modified columns overlap only partly. I would test it as a lower-cost improvement if the larger pilots prove too expensive.",
+      [
+        [
+          "Core #4836",
+          "https://github.com/elsa-workflows/elsa-core/discussions/4836"
+        ],
+        [
+          "Studio #216",
+          "https://github.com/elsa-workflows/elsa-studio/issues/216"
+        ],
+        [
+          "Studio #1095",
+          "https://github.com/elsa-workflows/elsa-studio/discussions/1095"
+        ]
+      ]
+    ]
+  ]
+}

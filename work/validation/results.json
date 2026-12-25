@@ -1,0 +1,237 @@
+{
+  "count": [
+    {
+      "case": "Every month",
+      "states": 104,
+      "events": 350,
+      "blocked": 20,
+      "beyondBound": 0
+    },
+    {
+      "case": "Changing hands",
+      "states": 15,
+      "events": 18,
+      "blocked": 12,
+      "beyondBound": 0
+    },
+    {
+      "case": "Shared budget",
+      "states": 45,
+      "events": 60,
+      "blocked": 54,
+      "beyondBound": 6
+    },
+    {
+      "case": "Learning",
+      "states": 9,
+      "events": 9,
+      "blocked": 2,
+      "beyondBound": 0
+    },
+    {
+      "case": "Outside specialist",
+      "states": 198,
+      "events": 288,
+      "blocked": 72,
+      "beyondBound": 24
+    },
+    {
+      "case": "Shared funding",
+      "states": 36,
+      "events": 48,
+      "blocked": 12,
+      "beyondBound": 0
+    }
+  ],
+  "traces": [
+    [
+      5,
+      "interest duplicate close",
+      {
+        "result": "released"
+      }
+    ],
+    [
+      5,
+      "pledge withdraw duplicate close",
+      {
+        "result": "released"
+      }
+    ],
+    [
+      5,
+      "pledge withdraw restore-pledge close withdraw",
+      {
+        "result": "activated"
+      }
+    ],
+    [
+      5,
+      "pledge conflict start close",
+      {
+        "source": "unresolved",
+        "result": "open"
+      }
+    ],
+    [
+      5,
+      "pledge conflict withdraw restore finish",
+      {
+        "result": "activated"
+      }
+    ],
+    [
+      5,
+      "pledge conflict reject",
+      {
+        "result": "released"
+      }
+    ],
+    [
+      4,
+      "swap verify fund replace missing file dispute substitute window award submit-1 confirm-1",
+      {
+        "alternate": true,
+        "proof": "award",
+        "settled": "confirmed"
+      }
+    ],
+    [
+      4,
+      "verify fund missing auto-refund window submit-1",
+      {
+        "proof": "missing",
+        "settled": "none"
+      }
+    ],
+    [
+      4,
+      "verify fund missing contest substitute refund submit-1 confirm-1",
+      {
+        "proof": "refund",
+        "settled": "confirmed"
+      }
+    ],
+    [
+      0,
+      "pause next next deliver2 deliver1 resume renew deliver3",
+      {
+        "delivery": [
+          0,
+          3,
+          3,
+          3
+        ],
+        "next": true
+      }
+    ],
+    [
+      0,
+      "next deliver2 repeat deliver1 repeat",
+      {
+        "delivery": [
+          0,
+          2,
+          2
+        ]
+      }
+    ],
+    [
+      1,
+      "leave found assign grant return review",
+      {
+        "sends": 1,
+        "verified": true
+      }
+    ],
+    [
+      1,
+      "leave assign grant absent retry retry return self review",
+      {
+        "sends": 2,
+        "verified": true
+      }
+    ],
+    [
+      2,
+      "hold-catalog-1 hold-recording-1 send-catalog-1 expire-catalog-1",
+      {
+        "catalog": "unknown",
+        "recording": "open"
+      }
+    ],
+    [
+      2,
+      "hold-recording-1 hold-catalog-1 send-recording-1 accept-recording-1",
+      {
+        "recording": "committed",
+        "catalog": "open"
+      }
+    ],
+    [
+      2,
+      "hold-catalog-1 send-catalog-1 decline-catalog-1 hold-catalog-2 send-catalog-2 accept-catalog-1",
+      {
+        "catalog": "unknown"
+      }
+    ],
+    [
+      3,
+      "replay hypothesis trial good adopt regress recover",
+      {
+        "trial": "recovered",
+        "current": "v1",
+        "open": "v1"
+      }
+    ],
+    [
+      3,
+      "replay hypothesis trial bad adopt",
+      {
+        "trial": "failed",
+        "late": true
+      }
+    ],
+    [
+      4,
+      "verify fund replace receipt window submit-1 confirm-1",
+      {
+        "proof": "eligible",
+        "settled": "confirmed",
+        "retired": true
+      }
+    ],
+    [
+      4,
+      "swap verify fund receipt dispute window refund submit-1 confirm-1",
+      {
+        "proof": "refund",
+        "settled": "confirmed"
+      }
+    ],
+    [
+      4,
+      "verify fund receipt incomplete window submit-1",
+      {
+        "proof": "uncertain",
+        "settled": "none"
+      }
+    ],
+    [
+      4,
+      "verify fund receipt accept submit-1 failed-1 submit-2 confirm-1",
+      {
+        "settled": "pending",
+        "attempt": 2
+      }
+    ],
+    [
+      4,
+      "swap verify lapse fund receipt window",
+      {
+        "offer": "questioned",
+        "proof": "none"
+      }
+    ]
+  ]
+}

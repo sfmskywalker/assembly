@@ -1,0 +1,12 @@
+Checked 1440 855
+Checked 1280 720
+Checked 1024 780
+Checked 820 960
+Checked 768 900
+Checked 700 400
+Checked 430 885
+Checked 390 844
+Checked 375 664
+Checked 320 640
+Audio end and restart, mute, pause, seek, modal navigation, scroll, no overflow, no runtime errors and no network requests passed.
+[] []

@@ -1,0 +1,21 @@
+ if(i===5){
+   if(v.result!=='open')return out;
+   if(v.source==='unresolved'){
+     add('restore','Reconcile all eligible commitments','The agreed independent record confirms the commitments in force at the cutoff.',w=>w.source='checked');
+     add('reject','Unable to substantiate by the fallback deadline','The terms release the conditional promises. No service is launched.',w=>w.result='released');
+     add('start','Treat the earlier indication as final','',()=>{},'The deadline passed with conflicting evidence. The funding condition is unverified.');
+     return out;
+   }
+   if(v.source==='checked'){
+     add('finish','Apply the verified result','Resolve the condition against the reconciled cutoff record.',w=>w.result=qualifies(w)?'activated':'released');
+     return out;
+   }
+   if(!v.extra)add('interest','A further buyer expresses interest','An expression of interest carries no funding authority.',w=>w.extra='interest');
+   if(v.extra!=='firm')add('pledge','Make the additional pledge binding','The authorized buyer commits for this service, period and funding condition.',w=>w.extra='firm');
+   if(v.earlier)add('withdraw','Withdraw an earlier pledge','The agreement permits withdrawal before the cutoff. The previous indication is now stale.',w=>w.earlier=false);
+   else add('restore-pledge','Replace the withdrawn pledge','A new, eligible pledge replaces the withdrawn one.',w=>w.earlier=true);
+   add('duplicate','Receive the same pledge twice','The reference is already present. The duplicate adds nothing.',()=>{});
+   add('conflict','Records disagree at the cutoff','Freeze the decision. Reconcile evidence effective at the cutoff before taking any action.',w=>w.source='unresolved');
+   add('close','Reach the agreed cutoff','Apply the agreement to the commitments still in force. Only a verified, sufficient pool activates the service obligation.',w=>w.result=qualifies(w)?'activated':'released');
+   add('early-start','Make the service unconditional now','',()=>{},'The agreement calls for a final check at the cutoff. An earlier indication can change.');
+ }

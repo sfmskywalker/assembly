@@ -1,0 +1,751 @@
+/* Private studio conversation */
+.workspace:has(.irisShell) {
+  max-width: 1260px;
+  padding-bottom: 32px;
+}
+.workspace:has(.irisShell) .crumb {
+  margin-bottom: 24px;
+}
+.irisShell {
+  --thread: clamp(580px, calc(100dvh - 273px), 975px);
+  --hint: #546e6d;
+}
+.irisShell button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.irisTitle,
+.irisTitle > div,
+.irisRole,
+.studioRole,
+.irisBoundary b,
+.irisReturn,
+.writeBox > div,
+.writeBox small,
+.boardReceipt,
+.timeBar,
+.timeBar span,
+.crewThread summary,
+.irisDate,
+.irisShortcuts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.irisTitle {
+  justify-content: space-between;
+  margin: 0 0 23px;
+  gap: 12px;
+}
+.irisTitle > div {
+  gap: 15px;
+}
+.irisTitle h1 {
+  font-size: clamp(32px, 3vw, 42px);
+  line-height: 1.04;
+}
+.irisTitle p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.irisMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: #154e4d;
+  color: #e3efe3;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+}
+.irisMark svg {
+  width: 75%;
+  height: 75%;
+}
+.irisTitle .irisMark {
+  height: 56px;
+  width: 56px;
+}
+.irisLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 292px);
+  gap: 24px;
+  align-items: start;
+}
+.irisRoom,
+.irisSide section {
+  background: white;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.irisRoom {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: var(--thread);
+  box-shadow:
+    0 4px 6px #193e351f,
+    0 1px 3px #ffd98109;
+  box-shadow: 0 4px 16px #28493c06;
+}
+.irisEmpty .irisRoom {
+  height: auto;
+  min-height: min(var(--thread), 620px);
+  background: linear-gradient(180deg, #eff6ef 0, #fdfcf7 50%, white 82%);
+}
+.irisHello {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 35px 20px 30px;
+}
+.fold {
+  width: min(65%, 255px);
+  height: auto;
+  display: block;
+  margin: 0 0 22px;
+}
+.irisHello h2 {
+  font-size: clamp(31px, 2.7vw, 41px);
+  font-weight: 480;
+  text-wrap: balance;
+}
+.irisHello p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin-top: 12px;
+}
+.irisSide {
+  min-width: 0;
+}
+.irisSide section {
+  padding: 21px;
+}
+.irisSide h2 {
+  font-size: 27px;
+  margin: 17px 0 8px;
+}
+.irisSide p,
+.irisSide .txt {
+  font-size: 14px;
+}
+.irisSide section > small {
+  font-size: 12px;
+}
+.irisSide .btn {
+  width: 100%;
+  margin-top: 16px;
+}
+.studioRoles {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.studioRole {
+  padding: 10px 0;
+  gap: 10px;
+}
+.studioDot {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 50%;
+  background: #dfefea;
+  color: var(--pine);
+  flex: none;
+}
+.sd1 {
+  color: #504490;
+  background: #eeedfb;
+}
+.sd2 {
+  color: #305d82;
+  background: #e8f0fb;
+}
+.studioRole b,
+.studioRole small {
+  display: block;
+  font-size: 14px;
+}
+.studioRole small,
+.studioRole > span:last-child {
+  font-size: 12px;
+}
+.studioRole > span:last-child {
+  margin-left: auto;
+  color: var(--dim);
+  font-weight: 570;
+  white-space: nowrap;
+}
+.irisBoundary {
+  padding: 24px 12px 0;
+}
+.irisBoundary b {
+  font-size: 14px;
+  color: var(--pine);
+  margin-bottom: 8px;
+}
+.irisBoundary p + p {
+  margin-top: 10px;
+}
+.irisBoundary .txt {
+  margin-top: 15px;
+  flex-direction: row-reverse;
+}
+.irisCompose {
+  padding: 12px 24px 19px;
+  background: white;
+  flex: none;
+  border-top: 1px solid #edf0ea;
+}
+.irisEmpty .irisCompose {
+  border: 0;
+  background: transparent;
+}
+.writeBox {
+  border: 1px solid #b5c8bf;
+  background: white;
+  padding: 13px 15px 12px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #13383108;
+}
+.writeBox:focus-within {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px #0f66551e;
+}
+#irisText {
+  border: none;
+  outline: none;
+  resize: none;
+  min-height: 0;
+  padding: 2px;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  display: block;
+  height: 50px;
+}
+.irisEmpty #irisText {
+  height: 98px;
+  font-size: 16px;
+}
+.writeBox > div {
+  justify-content: space-between;
+  margin-top: 9px;
+}
+.writeBox .btn {
+  padding: 9px 16px;
+  min-height: 39px;
+  font-size: 14px;
+  flex-direction: row-reverse;
+}
+.writeBox small,
+.irisHelp {
+  font-size: 12px;
+  color: var(--hint);
+  gap: 6px;
+}
+.irisHelp {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
+.irisTranscript {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #dbe5e1 transparent;
+  padding: 24px 25px 22px;
+  overscroll-behavior: contain;
+}
+.irisTranscript:focus-visible {
+  outline-offset: -3px;
+}
+.irisDate {
+  color: #677877;
+  font-size: 12px;
+  justify-content: center;
+  gap: 13px;
+  margin: 4px 0 20px;
+  font-weight: 520;
+}
+.irisDate:before,
+.irisDate:after {
+  content: "";
+  height: 1px;
+  background: #e4e9e5;
+  flex: 1;
+}
+.turn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.turn:last-child {
+  margin-bottom: 3px;
+}
+.turn > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.turn .byLine {
+  font-size: 13px;
+  font-weight: 690;
+  margin: 1px 0 4px;
+  color: var(--pine);
+}
+.turn .speech {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.58;
+}
+.turn.fromMe {
+  justify-content: flex-end;
+}
+.fromMe > div {
+  max-width: 83%;
+}
+.fromMe .speech {
+  padding: 13px 17px;
+  border-radius: 17px 17px 3px 17px;
+  background: #e6f2ec;
+  color: #153f3d;
+}
+.fromMe .byLine {
+  text-align: right;
+  color: var(--dim);
+  margin: 0 4px 6px;
+}
+.boardReceipt {
+  margin-top: 12px;
+  color: var(--pine);
+  font-weight: 570;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.boardReceipt .txt {
+  font-size: 13px;
+  text-decoration: underline;
+  flex-direction: row-reverse;
+  gap: 4px;
+}
+.flightStudy,
+.flightStudy img {
+  display: block;
+  margin: 0;
+  width: 100%;
+  border-radius: 11px;
+}
+.flightStudy {
+  position: relative;
+  margin-top: 14px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.flightStudy span {
+  background: #0d2b30b8;
+  color: white;
+  border: 1px solid #ffffff73;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  border-radius: 7px;
+  padding: 7px;
+}
+.studyCaption {
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--dim);
+}
+.crewThread {
+  border-left: 2px solid #bcd6cc;
+  margin-top: 15px;
+  padding-left: 13px;
+}
+.crewThread summary {
+  list-style: none;
+  padding: 6px 0;
+  color: var(--pine);
+  font-size: 13px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.crewThread summary span {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--dim);
+  margin-left: auto;
+}
+.crewThread summary::-webkit-details-marker {
+  display: none;
+}
+.crewThread[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.crewThread p {
+  padding: 10px 5px 2px 0;
+  font-size: 14px;
+}
+.crewThread b {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+.irisShortcuts {
+  flex-wrap: wrap;
+  margin: 2px 0 10px;
+  gap: 6px;
+}
+.quickReply {
+  font-weight: 520;
+  color: var(--pine);
+  font-size: 13px;
+  background: #f4f9f6;
+  line-height: 1.35;
+  padding: 8px 11px;
+  border: 1px solid #cfe1d9;
+  border-radius: 16px;
+}
+.quickReply:hover {
+  background: #deeee7;
+  color: #153e37;
+}
+.irisStop,
+.timeBar {
+  padding: 17px 23px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  background: #f7faf8;
+}
+.timeBar span {
+  font-size: 13px;
+  color: var(--dim);
+}
+.timeBar .txt,
+.irisStop .txt {
+  font-size: 13px;
+}
+.timeBar i {
+  width: 7px;
+  height: 7px;
+  background: var(--pine);
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #dceee6;
+}
+.irisReturn {
+  background: #eef6f1;
+  border-radius: 12px;
+  text-decoration: none;
+  padding: 13px 16px;
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.irisReturn img {
+  display: block;
+  width: 79px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex: none;
+}
+.irisReturn small {
+  display: block;
+  font-size: 13px;
+}
+.irisReturn > svg {
+  margin-left: auto;
+}
+#modal:has(> img[alt^="A folded"]) {
+  width: min(1100px, 96vw);
+}
+#modal > img[alt^="A folded"] {
+  display: block;
+  width: 100%;
+  border-radius: 11px;
+  max-height: 68dvh;
+  object-fit: contain;
+}
+@media (min-width: 941px) and (max-width: 1190px) {
+  .irisLayout {
+    grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 16px;
+  }
+  .irisSide section {
+    padding: 17px;
+  }
+  .irisTranscript {
+    padding-inline: 19px;
+  }
+  .irisCompose {
+    padding-inline: 17px;
+  }
+  .irisHello h2 {
+    font-size: 32px;
+  }
+  .studioRole {
+    gap: 7px;
+  }
+}
+@media (max-width: 940px) {
+  .irisLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .irisSide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .irisTitle .txt {
+    font-size: 13px;
+  }
+  .irisShell {
+    --thread: clamp(620px, calc(100dvh - 236px), 910px);
+  }
+}
+@media (max-width: 760px) {
+  .workspace:has(.irisShell) .crumb {
+    display: none;
+  }
+  .irisTitle {
+    margin: 18px 0 15px;
+  }
+  .irisTitle h1 {
+    font-size: 30px;
+  }
+  .irisTitle > div {
+    gap: 10px;
+  }
+  .irisTitle .irisMark {
+    height: 42px;
+    width: 42px;
+  }
+  .irisTitle p {
+    font-size: 12px;
+  }
+  .irisTitle .txt[href="#projects"] {
+    display: none;
+  }
+  .irisShell {
+    --thread: clamp(570px, calc(100dvh - 235px), 870px);
+  }
+  .irisEmpty .irisRoom {
+    min-height: 0;
+  }
+  .irisHello {
+    padding: 25px 10px 20px;
+  }
+  .irisHello h2 {
+    font-size: 29px;
+  }
+  .irisHello p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-top: 9px;
+  }
+  .fold {
+    width: 162px;
+    margin-bottom: 15px;
+  }
+  .irisCompose {
+    padding: 12px;
+  }
+  .irisHelp {
+    font-size: 11px;
+    margin: 8px 0 0;
+  }
+  .writeBox {
+    padding: 10px;
+  }
+  .irisEmpty #irisText {
+    height: 124px;
+  }
+  .irisTranscript {
+    padding: 14px;
+  }
+  .turn {
+    gap: 8px;
+    margin-bottom: 19px;
+  }
+  .turn .speech {
+    font-size: 14px;
+  }
+  .turn .irisMark {
+    width: 27px;
+    height: 27px;
+  }
+  .turn .byLine {
+    font-size: 12px;
+  }
+  .fromMe > div {
+    max-width: 94%;
+  }
+  .fromMe .speech {
+    padding: 10px 13px;
+  }
+  .boardReceipt {
+    font-size: 12px;
+  }
+  .timeBar,
+  .irisStop {
+    padding: 12px 15px;
+  }
+  .quickReply {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  .irisShortcuts {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 0 5px;
+    scrollbar-width: thin;
+  }
+  .quickReply {
+    flex: none;
+  }
+  .irisSide {
+    grid-template-columns: 1fr;
+  }
+  .irisBoundary {
+    padding: 12px;
+  }
+  .irisRoom {
+    border-radius: 14px;
+  }
+  .crewThread summary span {
+    display: none;
+  }
+  .crewThread summary svg:last-child {
+    margin-left: auto;
+  }
+  .irisReturn img {
+    width: 60px;
+    height: 45px;
+  }
+}
+@media (max-width: 365px) {
+  .irisEmpty #irisText {
+    height: 152px;
+  }
+  .irisHello h2 {
+    font-size: 25px;
+  }
+  .irisTitle .irisMark {
+    width: 36px;
+    height: 36px;
+  }
+  .irisTitle p {
+    font-size: 11px;
+  }
+  .writeBox small {
+    font-size: 11px;
+  }
+  .irisTranscript {
+    padding: 12px;
+  }
+  .timeBar {
+    gap: 11px;
+  }
+  .turn .irisMark {
+    display: none;
+  }
+  .irisTitle .txt {
+    font-size: 12px;
+  }
+}
+.flightStudy img,
+#modal > img[alt^="A folded"] {
+  height: auto;
+}
+@media (min-width: 761px) {
+  .irisRoom:has(.flightStudy) {
+    min-height: 720px;
+  }
+  .flightStudy {
+    max-width: clamp(415px, calc((var(--thread) - 445px) * 1.76), 590px);
+  }
+}
+@media (max-width: 760px) {
+  .flightStudy img {
+    height: auto;
+  }
+  .irisShortcuts {
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .quickReply {
+    max-width: 100%;
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .irisRoom:has(.flightStudy) {
+    min-height: 655px;
+  }
+  .irisTitle .txt {
+    font-size: 13px;
+  }
+  .irisCompose:not(.irisEmpty .irisCompose) #irisText {
+    height: 36px;
+  }
+  .irisEmpty #irisText {
+    font-size: 15px;
+  }
+}
+.irisRoom:has(.irisTranscript) .writeBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 14px;
+}
+.irisRoom:has(.irisTranscript) .writeBox > div {
+  flex: none;
+  margin: 0;
+}
+.irisRoom:has(.irisTranscript) .writeBox small {
+  display: none;
+}
+.irisRoom:has(.irisTranscript) #irisText {
+  height: 44px;
+  padding: 10px 0;
+  line-height: 24px;
+}
+.irisRoom:has(.irisTranscript) #irisText:focus {
+  height: 68px;
+}
+@media (min-width: 761px) {
+  .irisRoom:has(.flightStudy) {
+    min-height: 685px;
+  }
+}
+@media (max-width: 760px) {
+  .irisRoom:has(.flightStudy) {
+    min-height: 610px;
+  }
+  .irisRoom:has(.irisTranscript) #irisText {
+    font-size: 14px;
+  }
+  .irisRoom:has(.irisTranscript) .writeBox .btn {
+    min-height: 36px;
+    padding: 8px 10px;
+  }
+  .irisRoom:has(.irisTranscript) .writeBox {
+    padding: 5px 8px;
+  }
+  .irisCompose {
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,112 @@
+@media screen and (min-width:901px) and (max-width:1160px){
+ .topbar header .frame{width:93vw}
+ .topbar .brand{font-size:clamp(19px,2.1vw,23px);gap:7px}
+ .topbar .brand .brandmark{width:31px;height:31px}
+ .topbar nav{gap:clamp(12px,1.55vw,19px);font-size:clamp(12px,1.32vw,14px)}
+ #siteNav>.chapter-link:last-child{padding-left:14px}
+}
+#vision .ambition .dive+.dive{margin-inline-start:0;display:flex;width:fit-content;margin-top:17px}
+#economy .intro{grid-template-columns:1fr 1fr}
+#economy h2{max-width:11em}
+#economy .market-steps{display:grid;grid-template-columns:repeat(4,1fr);background:none;width:100%;margin-bottom:20px;border:0;border-bottom:1px solid #bdcbc3;gap:0;border-radius:0;padding:0}
+#economy .market-steps button{border-radius:0;position:relative;text-align:left;padding:14px 5px 15px 0;color:var(--muted);font-size:clamp(15px,1.23vw,19px);font-weight:550;line-height:1.28}
+#economy .market-steps button span{font-size:12px;letter-spacing:.08em;margin-right:10px;font-weight:650;font-variant-numeric:tabular-nums}
+#economy .market-steps button[aria-pressed=true],#economy .market-steps button:hover{background:none;color:var(--orange)}
+#economy .market-steps button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -1px 0;height:3px;background:var(--orange)}
+#economy .market-body{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fffdf6}
+.market-map{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,2.65vw,41px);background:radial-gradient(ellipse at 60% 22%,#194953,#0b2933 80%);position:relative;isolation:isolate}
+.market-map:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9ac2bc4d .65px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000 5%,#0007 63%,transparent 80%)}
+#economy .market-map>.label{justify-content:space-between;letter-spacing:.12em;font-size:11px}
+#economy .market-map>.label span:last-child{color:#b6cfcb;font-weight:500;letter-spacing:.045em;font-size:12px;text-transform:none;text-align:right}
+.market-scene{display:block;width:100%;height:auto;font-family:DM,Arial,sans-serif;margin:22px auto;max-width:550px}
+.market-scene [class^=scene-]{display:none}
+[data-state=signal] .scene-signal,[data-state=hosted] .scene-hosted,[data-state=local] .scene-local,[data-state=award] .scene-award,[data-state=fourth] .scene-fourth{display:block}
+#marketRound:not([data-state=fourth]) .market-scene .house{translate:72px}
+#marketRound:not([data-state=fourth]) .market-scene .house-3{display:none}
+#marketRound:not([data-state=fourth]) .market-scene>g:first-child{opacity:.13}
+.market-map figcaption{border-top:1px solid #92b9b550;padding-top:20px;min-height:119px}
+.market-map figcaption span{display:block;color:#9be0d2;font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:650;margin-bottom:12px}
+.market-map figcaption strong{display:block;color:var(--paper);font:410 clamp(24px,1.87vw,31px)/1.14 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+#economy .market-copy{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(25px,2.7vw,43px) clamp(26px,3.15vw,50px);gap:24px;min-height:clamp(500px,37.5vw,550px)}
+#marketTitle{font-size:clamp(31px,2.55vw,42px);line-height:1.06;margin:14px 0}
+#marketText,#marketWhy,.market-answers p,.market-static{font-size:clamp(16px,1.16vw,18px);line-height:1.48}
+#marketWhy{margin-top:13px}
+#marketChoice{display:flex;align-items:stretch;width:fit-content;margin-top:18px;border:1px solid #93afa8;border-radius:7px}
+#marketChoice button{font-size:14px;line-height:1.24;text-align:center;padding:11px 15px;font-weight:600;border-radius:5px;color:#175451}
+#marketChoice button[aria-pressed=true]{color:#fff;background:#155953}
+#marketChoice button[aria-pressed=false]:hover{background:#e5eee7}
+.market-actions{display:flex;align-items:center;gap:13px}
+#marketNext,#marketBack{display:flex;align-items:center;justify-content:center;height:45px;border-radius:28px;font-size:15px;font-weight:640}
+#marketNext{color:#fffefa;background:var(--teal);gap:16px;padding:0 21px}
+#marketBack{height:44px;width:44px;border:1px solid #8da49e;color:var(--teal)}
+#marketBack[disabled]{opacity:.34;cursor:default}
+#marketBack:not([disabled]):hover,#marketNext:hover{color:white;background:#103b40}
+#economy .market-trust{display:grid;grid-template-columns:40fr 53fr;gap:7%;margin-top:clamp(57px,5.6vw,88px)}
+#economy .market-trust h3{margin:19px 0 16px;font-size:clamp(37px,3.3vw,53px);letter-spacing:-.036em}
+#economy .market-trust>div:first-child>p:last-child{font-size:clamp(17px,1.36vw,21px);line-height:1.47;max-width:38ch}
+.market-answers>div,.market-answers details{padding:15px 0 17px;border-top:1px solid var(--line)}
+.market-answers h4,.market-answers summary{margin:0;font:630 clamp(17px,1.31vw,21px)/1.32 DM,Arial,sans-serif;letter-spacing:-.027em}
+.market-answers p{margin-top:6px}
+.market-answers summary{display:flex;gap:14px;align-items:center;justify-content:space-between;color:var(--teal);list-style:none;cursor:pointer}
+.market-answers summary::-webkit-details-marker{display:none}
+.market-answers summary:after{content:'+';font-size:25px;line-height:1}
+.market-answers details[open] summary:after{content:'−'}
+.market-answers details{border-bottom:1px solid var(--line)}
+.market-answers summary:hover{color:var(--orange)}
+@media screen and (max-width:1050px){
+ #economy .market-body{grid-template-columns:46fr 54fr}
+ #economy .market-steps button span{margin-right:5px}
+ #economy .market-map>.label{font-size:10px}
+ #economy .market-map>.label span:last-child{font-size:11px}
+ #vision .ambition .dive+.dive{margin-left:0;display:flex;width:fit-content}
+}
+@media screen and (max-width:840px){
+ #economy .intro,#economy .market-trust{grid-template-columns:1fr;gap:24px}
+ #economy .market-body{grid-template-columns:1fr}
+ #economy .market-copy{min-height:0}
+ #economy .market-map{display:grid;grid-template-columns:50% 46%;column-gap:4%;align-items:center;padding:22px 26px}
+ #economy .market-map>.label{grid-column:1/-1}
+ #economy .market-map figcaption{border:0;min-height:0;padding:0}
+ #economy .market-scene{margin-bottom:0}
+ #economy .market-trust>div:first-child>p:last-child{max-width:55ch}
+ #economy .market-steps button{font-size:14px}
+ #economy .market-steps button span{display:block;font-size:11px;margin:0 0 3px}
+ #marketTitle{margin-block:10px}
+}
+@media screen and (max-width:620px){
+ #economy .intro{margin-bottom:16px;gap:15px}
+ #economy .market-steps{margin-bottom:13px;grid-template-columns:1.1fr 1fr 1fr 1.18fr}
+ #economy .market-steps button{font-size:clamp(12.5px,3.45vw,15px);padding-bottom:10px;display:grid;grid-template-rows:auto 1fr;text-wrap:balance;text-align:center}
+ #economy .market-map{display:block;padding:18px 20px 20px}
+ #economy .market-scene{width:100%;max-width:370px;margin:13px auto 16px}
+ #economy .market-map figcaption{padding-top:13px;border-top:1px solid #92b9b550}
+ .market-map figcaption span{font-size:10px;margin-bottom:7px}
+ .market-map figcaption strong{font-size:clamp(21px,5.55vw,25px)}
+ #economy .market-copy{padding:20px;gap:18px}
+ #marketTitle{font-size:29px}
+ #marketText,#marketWhy{font-size:15.5px;line-height:1.43}
+ #marketCount{font-size:10px}
+ #marketNext{font-size:14px;padding:0 17px;gap:10px}
+ #marketChoice button{font-size:13px;padding:11px}
+ #vision .ambition .dive+.dive{margin-top:16px}
+ #economy .market-trust h3{font-size:35px}
+}
+@media screen and (max-width:365px){
+ #economy .market-map,#economy .market-copy{padding:15px}
+ #marketChoice button{font-size:12px;padding:10px 8px}
+ #marketNext{font-size:13px;padding:0 14px}
+ #economy .market-steps button{font-size:12px;letter-spacing:-.03em}
+}
+@media print{
+ #extras .print-market>div:nth-child(2) h2{font-size:31pt}
+ #extras .print-market>div:nth-child(2)>p:last-child{font-size:11pt;max-width:79ch}
+ .market-plate{display:grid;grid-template-columns:38fr 58fr;align-items:center;gap:4%;padding:6mm}
+ .market-plate .market-scene{margin:0}
+ #extras .market-plate h3{font-size:21pt;color:var(--gold);line-height:1.03;margin:3mm 0}
+ #extras .market-plate p:last-child{color:#e0eae7}
+ .print-market .p-layers{gap:7mm 8mm}
+ .print-market .p-layers p{line-height:1.44}
+ .print-market .p-trust .p-three h3{font-size:12pt}
+}
+
+@media print{#invitation .market-invite{display:none!important}}

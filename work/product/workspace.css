@@ -1,0 +1,912 @@
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}
+.teamHeader,
+.workBar,
+.teamFooter,
+.boardFoot,
+.boardTools,
+.personLine,
+.nodeMeta,
+.withIco,
+.staffNotice,
+.taskTop,
+.taskBottom,
+.prLine,
+.remoteRow,
+.detailHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.teamHeader,
+.workBar,
+.teamFooter,
+.boardFoot,
+.nodeMeta,
+.taskBottom,
+.remoteRow {
+  justify-content: space-between;
+}
+.teamHeader,
+.workBar,
+.teamFooter,
+.boardFoot,
+.boardTools,
+.staffNotice,
+.remoteRow {
+  flex-wrap: wrap;
+}
+.teamHeader {
+  gap: 16px;
+  margin-bottom: 23px;
+}
+.teamHeader .heading {
+  margin: 0;
+}
+.teamHeader .btn {
+  font-size: 13px;
+  padding: 10px 14px;
+}
+.teamHeader h1 {
+  font-size: clamp(34px, 3.55vw, 47px);
+}
+.workHeader {
+  margin-bottom: 10px;
+}
+.workBar {
+  margin: 21px 0 16px;
+}
+.workBar .count,
+.boardFoot {
+  font-size: 13px;
+  color: var(--dim);
+}
+.toggleStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: #e9ede9;
+  border-radius: 10px;
+}
+.switchItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.35;
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--dim);
+  padding: 8px 13px;
+  border-radius: 7px;
+}
+.switchItem[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #142b3121;
+}
+.switchItem:hover {
+  color: var(--pine);
+}
+.tree {
+  --wire: #94aca6;
+  --linegap: 31px;
+  background-color: #f1f5f1;
+  background-image: radial-gradient(circle, #d4e0d9 0.9px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid #d5dfd9;
+  border-radius: 16px;
+  padding: 26px 15px 29px;
+  overflow: hidden;
+}
+.trunk,
+.branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.teamNode {
+  width: min(100%, 228px);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #cddcd6;
+  border-radius: 13px;
+  box-shadow: 0 2px 3px #0e392a09;
+  padding: 15px 16px 12px;
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+.teamNode:hover {
+  border-color: var(--pine);
+  box-shadow: 0 3px 12px #164c4220;
+  color: var(--ink);
+}
+.teamNode.lead.chartNode {
+  background: var(--nav);
+  border-color: var(--nav);
+  color: #fff;
+}
+.lead.chartNode .nodeMeta,
+.lead.chartNode .personNames > span,
+.lead.chartNode .personLine > .ico {
+  color: #d1e4dc;
+}
+.lead.chartNode .nodeMeta {
+  border-color: #ffffff30;
+}
+.lead.chartNode .face {
+  background: #ffdf98;
+  color: #503816;
+}
+.teamNode.founder {
+  border-color: #e4d6be;
+}
+.teamNode.emptySeat {
+  border-style: dashed;
+}
+.personLine {
+  width: 100%;
+  gap: 11px;
+}
+.personLine > .ico {
+  color: #728985;
+  margin-left: auto;
+}
+.personNames {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.personNames b {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.personNames > span {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+.face {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 37px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #14645c;
+  background: #dceee7;
+  font-weight: 660;
+  font-size: 15px;
+  line-height: 1;
+}
+.face.isReview {
+  background: #e8e8f7;
+  color: #504989;
+}
+.face.isHuman {
+  background: #faebd3;
+  color: #8b4e23;
+}
+.face.isEmpty {
+  background: #f1f1ef;
+  color: #536861;
+}
+.nodeMeta {
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1px solid #e4e9e5;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.3;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nodeMeta > span:last-child {
+  font-weight: 620;
+}
+.wire {
+  display: block;
+  width: 2px;
+  height: var(--linegap);
+  background: var(--wire);
+}
+.branches {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  max-width: calc(var(--count) * 265px);
+  padding-top: var(--linegap);
+  margin: 0 auto;
+}
+.branches:before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  width: 2px;
+  height: calc(var(--linegap) + 1px);
+  background: var(--wire);
+}
+.branch {
+  padding: var(--linegap) 8px 0;
+}
+.branch:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  left: 0;
+  height: var(--linegap);
+  border-top: 2px solid var(--wire);
+  box-sizing: border-box;
+}
+.branch:first-child:before {
+  left: calc(50% - 1px);
+  border-left: 2px solid var(--wire);
+  width: calc(50% + 1px);
+  border-radius: 11px 0 0 0;
+}
+.branch:last-child:before {
+  border-right: 2px solid var(--wire);
+  width: calc(50% + 1px);
+  border-radius: 0 11px 0 0;
+}
+.branch:not(:last-child):not(:first-child):after {
+  position: absolute;
+  content: "";
+  top: 0;
+  height: var(--linegap);
+  width: 2px;
+  background: var(--wire);
+}
+.teamFooter {
+  padding: 16px 4px 23px;
+}
+.teamFooter .txt {
+  font-size: 13px;
+}
+.teamFooter a {
+  margin-left: auto;
+}
+.teamFooter button + button {
+  margin-left: 11px;
+}
+.peopleList {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lineNode {
+  width: 100%;
+  max-width: none;
+}
+.teamBottom .panel {
+  height: 100%;
+}
+.teamBottom .panel > p {
+  margin-top: 14px;
+}
+.staffNotice {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.staffNotice > .grow {
+  flex: 1 1 200px;
+}
+.staffNotice p {
+  font-size: 13px;
+}
+.withIco {
+  gap: 6px;
+}
+.boardTools {
+  gap: 18px;
+}
+.boardTools .txt {
+  font-size: 13px;
+}
+.boardTools select,
+.remoteRow select {
+  width: auto;
+  font-size: 13px;
+  padding: 8px 11px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.lane {
+  background: #ebefeb;
+  border-radius: 12px;
+  padding: 11px 10px 14px;
+  min-width: 0;
+  transition: background 0.15s;
+}
+.lane h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    650 14px/1.35 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 3px 4px 14px;
+}
+.lane h2 i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  border-radius: 50%;
+  flex: none;
+  background: #959fa2;
+}
+.lane h2 span {
+  margin-left: auto;
+  font:
+    600 12px/1.25 DM,
+    Arial,
+    sans-serif;
+  color: var(--dim);
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.status1 {
+  background: #e9eef4;
+}
+.status1 h2 i {
+  background: #5b82b1;
+}
+.status2 {
+  background: #f4efe4;
+}
+.status2 h2 i {
+  background: #c78d36;
+}
+.status3 {
+  background: #e5f0e9;
+}
+.status3 h2 i {
+  background: #278269;
+}
+.laneItems {
+  display: grid;
+  gap: 10px;
+}
+.task {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 11px;
+  min-width: 0;
+  background: #fff;
+  padding: 14px;
+  border: 1px solid #dae1de;
+  box-shadow: 0 1px 2px #153a2f08;
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+.task:hover {
+  color: var(--pine);
+  border-color: #70a79c;
+}
+.task[draggable="true"] {
+  cursor: grab;
+}
+.task.dragging {
+  opacity: 0.52;
+}
+.lane.overLane {
+  background: #d6eae3;
+  box-shadow: inset 0 0 0 2px #548378;
+}
+.task b {
+  font-size: 14.5px;
+  font-weight: 620;
+  letter-spacing: -0.018em;
+  line-height: 1.38;
+}
+.taskTop {
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: var(--dim);
+}
+.workTag {
+  font-size: 11.5px;
+  line-height: 1.25;
+  font-weight: 620;
+  color: #206452;
+  background: #e6f4ee;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+.workTag.reviewTag {
+  color: #59498f;
+  background: #eeedfa;
+}
+.workTag.leadTag {
+  color: #8f4b24;
+  background: #fbecda;
+}
+.taskBottom,
+.prLine,
+.checkFlag {
+  font-size: 12px;
+  color: var(--dim);
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.checkFlag {
+  color: #8c431b;
+  font-weight: 640;
+}
+.taskBottom .face {
+  width: 23px;
+  font-size: 11px;
+}
+.taskBottom .ref {
+  margin-left: auto;
+  font-size: 11.5px;
+  gap: 3px;
+}
+.taskBottom .withIco {
+  min-width: 0;
+}
+.boardFoot {
+  padding: 16px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
+}
+.boardFoot .txt {
+  font-size: 13px;
+}
+.boardFoot > span {
+  margin-right: auto;
+}
+.boardFoot a + a {
+  margin-left: 8px;
+}
+.noItems {
+  color: var(--dim);
+  font-size: 13px;
+  padding: 16px 4px;
+  text-align: center;
+}
+.boardList {
+  grid-template-columns: minmax(0, 1fr);
+}
+.boardList .laneItems {
+  gap: 6px;
+}
+.taskLine {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(140px, auto);
+  align-items: center;
+  padding: 11px 14px;
+}
+.taskLine .taskBottom {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 144px;
+}
+.taskLine .prLine,
+.taskLine .checkFlag {
+  grid-column: 2;
+  grid-row: 2;
+}
+.detailHeading {
+  margin-bottom: 17px;
+}
+.remoteRow {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.remoteRow > div {
+  flex: 1 1 200px;
+}
+.remoteRow b {
+  display: block;
+  font-size: 14px;
+}
+#taskWarning {
+  color: #933c20;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.workspace:has(.board) .soft.amber {
+  margin-bottom: 12px;
+}
+@media (min-width: 941px) and (max-width: 1160px) {
+  .board {
+    gap: 8px;
+  }
+  .lane {
+    padding: 10px 7px;
+  }
+  .task {
+    padding: 11px 10px;
+  }
+  .taskBottom {
+    font-size: 11px;
+  }
+  .teamBottom {
+    gap: 15px;
+  }
+  .teamNode {
+    padding: 13px;
+  }
+  .workBar {
+    gap: 9px;
+  }
+  .lane h2 {
+    font-size: 13px;
+  }
+  .boardTools {
+    gap: 12px;
+  }
+  .workTag {
+    font-size: 11px;
+  }
+  .task b {
+    font-size: 14px;
+  }
+  .taskBottom .face {
+    width: 21px;
+  }
+}
+@media (max-width: 980px) {
+  .board:not(.boardList) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teamFooter button + button {
+    margin-left: 0;
+  }
+  .teamBottom {
+    grid-template-columns: 1fr;
+  }
+  .teamHeader .btn {
+    font-size: 13px;
+  }
+  .teamNode {
+    padding: 12px;
+  }
+  .tree {
+    --linegap: 23px;
+  }
+}
+.largeTree .branches {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: auto;
+  max-width: 400px;
+  padding: 15px 0 0 22px;
+}
+.largeTree .branches:before {
+  display: block;
+  left: calc(50% - 1px);
+  height: 16px;
+}
+.largeTree .branch {
+  padding: 6px 0 6px 20px;
+  align-items: stretch;
+}
+.largeTree .branch:before,
+.largeTree .branch:last-child:before,
+.largeTree .branch:first-child:before {
+  left: 0;
+  top: 0;
+  width: 20px;
+  bottom: 0;
+  height: auto;
+  border: 0;
+  border-left: 2px solid var(--wire);
+  border-radius: 0;
+}
+.largeTree .branch:first-child:before {
+  width: calc(50% - 10px);
+  border-top: 2px solid var(--wire);
+  border-radius: 10px 0 0 0;
+}
+.largeTree .branch:last-child:before {
+  height: 50%;
+}
+.largeTree .branch:after,
+.largeTree .branch:not(:last-child):not(:first-child):after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--wire);
+}
+.largeTree .branch > .teamNode {
+  width: 100%;
+}
+@media (max-width: 940px) {
+  .teamBottom .panel + .panel {
+    margin-top: 0;
+  }
+  .taskLine {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .taskLine .taskTop {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .taskLine .taskBottom {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .taskLine b {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .taskLine .prLine,
+  .taskLine .checkFlag {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+}
+@media (max-width: 620px) {
+  .teamHeader {
+    display: block;
+  }
+  .teamHeader .heading {
+    margin-bottom: 16px;
+  }
+  .teamFooter a {
+    margin-left: 0;
+  }
+  .boardFoot > span {
+    width: 100%;
+  }
+  .teamHeader .flex {
+    gap: 8px;
+  }
+  .teamHeader .btn {
+    padding: 10px 11px;
+  }
+  .teamBottom {
+    display: block;
+  }
+  .teamBottom .panel + .panel {
+    margin-top: 16px;
+  }
+  .peopleList {
+    grid-template-columns: 1fr;
+  }
+  .tree {
+    padding: 19px 10px;
+  }
+  .branch {
+    padding-inline: 4px;
+  }
+  .teamNode .face {
+    width: 30px;
+    font-size: 13px;
+  }
+  .branch .teamNode {
+    padding: 11px 9px;
+  }
+  .personLine {
+    gap: 8px;
+  }
+  .teamNode .nodeMeta {
+    font-size: 11px;
+  }
+  .branch .personLine > .ico {
+    display: none;
+  }
+  .nodeMeta {
+    gap: 7px;
+  }
+  .branch .personNames b {
+    font-size: 14px;
+  }
+  .branch .personNames > span {
+    font-size: 12px;
+  }
+  .boardTools {
+    gap: 13px;
+  }
+  .boardTools label {
+    min-width: 0;
+  }
+  .boardTools .txt {
+    font-size: 12px;
+  }
+  .workHeader {
+    margin-bottom: 14px;
+  }
+  .task {
+    padding: 11px;
+  }
+  .taskBottom .withIco {
+    font-size: 11px;
+  }
+  .workBar {
+    gap: 13px;
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branches {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-left: 28px;
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch {
+    padding: 0 0 0 19px;
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch:before {
+    width: 20px;
+    top: 50%;
+    left: 0;
+    border: none;
+    border-top: 2px solid var(--wire);
+    border-radius: 0;
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch:after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    bottom: 0;
+    left: 0;
+    height: calc(100% + 10px);
+    width: 2px;
+    background: var(--wire);
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch:last-child:after {
+    height: calc(50% + 10px);
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch:first-child:after {
+    top: -10px;
+    left: 0;
+    width: calc(50% - 14px);
+    border-left: 2px solid var(--wire);
+    border-top: 2px solid var(--wire);
+    background: none;
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branches:before {
+    height: calc(var(--linegap) - 8px);
+  }
+  .tree:not(.largeTree):has(.branch:nth-child(3)) .branch > .teamNode {
+    width: 100%;
+  }
+  .taskLine .taskBottom {
+    min-width: 125px;
+  }
+}
+@media (max-width: 525px) {
+  .board:not(.boardList) {
+    grid-template-columns: 1fr;
+  }
+  .task {
+    padding: 14px;
+  }
+  .task b {
+    font-size: 15px;
+  }
+  .boardFoot a + a {
+    margin-left: 0;
+  }
+  .workHeader h1 {
+    font-size: 36px;
+  }
+  .boardTools {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .taskLine {
+    grid-template-columns: 1fr;
+  }
+  .taskLine .taskBottom {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .taskLine .prLine,
+  .taskLine .checkFlag {
+    grid-row: 4;
+  }
+  .taskLine .taskTop {
+    grid-column: 1/-1;
+  }
+  .taskLine .taskBottom .withIco {
+    font-size: 12px;
+  }
+}
+@media (max-width: 395px) {
+  .branch .face {
+    width: 26px;
+    font-size: 12px;
+  }
+  .branch .personLine {
+    flex-direction: column;
+    align-items: start;
+  }
+  .branch .teamNode {
+    height: 100%;
+  }
+  .tree {
+    padding: 15px 6px;
+  }
+  .branch .nodeMeta {
+    font-size: 10.5px;
+    margin-top: auto;
+  }
+  .teamFooter {
+    gap: 10px;
+  }
+  .teamFooter .txt,
+  .boardFoot .txt {
+    font-size: 12px;
+  }
+  .teamHeader .btn {
+    font-size: 12px;
+  }
+  .boardTools {
+    gap: 8px;
+  }
+  .boardTools select {
+    width: 100%;
+    min-width: 110px;
+  }
+  .boardTools .txt {
+    font-size: 11.5px;
+  }
+  .workBar .count {
+    font-size: 12px;
+  }
+}
+.teamBottom > .panel + .panel {
+  margin-top: 0;
+}
+.teamBottom {
+  align-items: stretch;
+}
+.teamBottom .panel {
+  height: auto;
+}
+.teamBottom .panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.teamBottom .panel:first-child .actions {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.workspace .panel > .row + .small {
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 620px) {
+  .teamBottom > .panel + .panel {
+    margin-top: 16px;
+  }
+  .teamBottom .panel:first-child .actions {
+    margin-top: 0;
+  }
+  .teamBottom .panel {
+    height: auto;
+  }
+}

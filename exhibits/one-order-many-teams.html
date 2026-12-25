@@ -1,0 +1,117 @@
+<div id="ao-one-order">
+<style>
+#ao-one-order{display:grid;gap:14px;min-width:0;container-type:inline-size}
+#ao-one-order .order-title{padding-right:79px;display:grid;gap:4px}
+#ao-one-order .ao-figure{display:grid;justify-items:stretch;gap:0;min-width:0}
+#ao-one-order .ao-origin{text-align:center;display:grid;justify-items:center;gap:2px}
+#ao-one-order .ao-money{font-size:1.55em;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+#ao-one-order .ao-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#ao-one-order .ao-side{--t:var(--viz-series-1);display:grid;gap:5px;text-align:center;justify-items:center;padding:0 6px}
+#ao-one-order .ao-side+ .ao-side{--t:var(--viz-series-2)}
+#ao-one-order .ao-name{display:flex;gap:7px;align-items:center;font-weight:500}
+#ao-one-order .ao-name:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--t)}
+#ao-one-order .ao-side p{line-height:1.3}
+#ao-one-order .ao-link{display:block;width:100%;height:52px}
+#ao-one-order .ao-link path{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ao-one-order .ao-link .ao-wait{stroke-dasharray:4 5}
+#ao-one-order .ao-link .ao-used{stroke-width:2.6}
+#ao-one-order .ao-link .ao-out{stroke:var(--border);stroke-dasharray:2 6}
+#ao-one-order .ao-effect{display:flex;align-items:baseline;gap:6px 16px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px}
+#ao-one-order .ao-effect strong{font-weight:500}
+#ao-one-order .ao-note{width:100%;line-height:1.4}
+#ao-one-order .ao-more[hidden]{display:none}
+#ao-one-order .ao-choose{display:grid;gap:7px}
+@container(max-width:390px){#ao-one-order .ao-title{font-size:1em}#ao-one-order .ao-side{gap:4px;padding-inline:3px}#ao-one-order .ao-name{gap:5px}}
+</style>
+<div class="order-title">
+<h3 class="ao-title">One order for an Elsa upgrade test suite</h3>
+<span class="text-small text-muted">Simulation · €12,000 fixed build price</span>
+</div>
+<div class="ao-choose">
+<div class="text-small text-muted" id="ao-scenario-title">First confirmed agreement</div>
+<div class="viz-controls" role="group" aria-labelledby="ao-scenario-title">
+<button type="button" class="btn" data-side="open" aria-pressed="true">Pending</button>
+<button type="button" class="btn" data-side="north" aria-pressed="false">North</button>
+<button type="button" class="btn" data-side="south" aria-pressed="false">South</button>
+<button type="button" class="btn" data-side="expired" aria-pressed="false">Expired</button>
+</div>
+</div>
+<div class="ao-figure">
+<div class="ao-origin">
+<span class="text-small text-muted">Your company</span>
+<span class="ao-money">€4,000</span>
+<span id="ao-position">Reserved once</span>
+</div>
+<svg class="ao-link" aria-hidden="true">
+<path id="ao-branch-n" stroke="var(--viz-series-1)" class="ao-wait"/>
+<path id="ao-branch-s" stroke="var(--viz-series-2)" class="ao-wait"/>
+</svg>
+<div class="ao-paths">
+<div class="ao-side">
+<div class="ao-name">Team North</div>
+<p class="text-small text-muted" id="ao-base-n">Two other buyers · €8,000</p>
+<p id="ao-state-n">Can use your order</p>
+</div>
+<div class="ao-side">
+<div class="ao-name">Team South</div>
+<p class="text-small text-muted" id="ao-base-s">Two other buyers · €8,000</p>
+<p id="ao-state-s">Can use your order</p>
+</div>
+</div>
+</div>
+<div class="ao-more" hidden>
+<label class="form-check form-switch"><input class="form-check-input" type="checkbox" id="ao-new-buyer"><span>A fourth buyer joins before delivery</span></label>
+</div>
+<div class="ao-effect" aria-live="polite" aria-atomic="true">
+<strong id="ao-net">No build funded yet</strong>
+<span id="ao-owed" class="tabular-nums">€20,000 distinct backing</span>
+<div class="ao-note text-small text-muted" id="ao-outcome">Both proposals need the same €4,000.</div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('ao-one-order');
+ const get=s=>root.querySelector(s),buttons=[...root.querySelectorAll('[data-side]')];
+ const extra=get('#ao-new-buyer'),svg=get('.ao-link');
+ let choice='open',fourth=false;
+ const set=(s,v)=>{get(s).textContent=v};
+ function draw(){
+  const w=svg.getBoundingClientRect().width;
+  if(!w)return;
+  svg.setAttribute('viewBox','0 0 '+w+' 52');
+  for(const [k,sign] of [['n',-1],['s',1]]){
+    const y=w/2+sign*3,x=w/2+sign*w/4;
+    get('#ao-branch-'+k).setAttribute('d','M'+y+' 6 C'+y+' 29 '+x+' 21 '+x+' 45');
+  }
+ }
+ function render(){
+  const active=choice==='north'||choice==='south', expired=choice==='expired';
+  fourth=active&&fourth;extra.checked=fourth;get('.ao-more').hidden=!active;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.side===choice)));
+  set('#ao-position',active?'Committed to '+(choice==='north'?'North':'South'):expired?'Eligible for recovery':'Reserved once');
+  for(const k of ['n','s']){
+    const wins=active&&choice[0]===k;
+    get('#ao-branch-'+k).setAttribute('class',wins?'ao-used':active||expired?'ao-out':'ao-wait');
+    set('#ao-base-'+k,wins?(fourth?'Four buyers · €3,000 each':'Three buyers · €4,000 each'):'Two other buyers · €8,000');
+    set('#ao-state-'+k,wins?'€12,000 funded':expired?'Offer expired':active?'Needs another buyer':'Can use your order');
+  }
+  set('#ao-net',active?(fourth?'Your net cost after refunds':'Your agreed share'):expired?'No agreement reached':'No build funded yet');
+  set('#ao-owed',active?(fourth?'€3,000':'€4,000'):expired?'€4,000 reclaimable':'€20,000 distinct backing');
+  set('#ao-outcome',active?(fourth?'The new buyer’s €3,000 funds €1,000 back to each original buyer.':'The other team cannot use your order again. Payment to the builder still depends on delivery.'):expired?'The buyer or a recovery service must claim the unused funds.':'Both proposals need the same €4,000.');
+ }
+ function save(){
+  if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{firstAgreement:choice,fourthBuyer:fourth},privateContent:null}).catch(()=>{});
+ }
+ function loadState(state){
+  const values=state?.modelContent;
+  choice=buttons.some(b=>b.dataset.side===values?.firstAgreement)?values.firstAgreement:'open';
+  fourth=values?.fourthBuyer===true;
+  render();
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{choice=b.dataset.side;render();save()}));
+ extra.addEventListener('change',()=>{fourth=extra.checked;render();save()});
+ loadState(window.openai?.widgetState);
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals)loadState(e.detail.globals.widgetState)});
+ new ResizeObserver(draw).observe(svg);draw();
+})();
+</script>
+</div>

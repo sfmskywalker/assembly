@@ -1,0 +1,13 @@
+# Platform walkthrough
+
+The offline design is in ../../outputs/platform-walkthrough.html. The companion screen inventory, decision record and limits are in ../../outputs/platform-screens.md. All examples are illustrative except the cited public GitHub records and previously prepared screen evidence.
+
+The editable sources here are app.js, style.css, workspace.js, workspace.css, projects.js, projects.css, iris.js and iris.css. The local build script embeds the existing brochure art, fonts and licenses, the included Lucide icon data and license, and public evidence from ../funding-scan/evidence.json. The walkthrough build uses Python 3 and the checked-in assets.
+
+Run python3 build.py, then node review.cjs and node journey.cjs in this folder. The first exercise checks all 39 screens at five widths and saves inspection images. The second follows selected interactions in an isolated offline browser. No real identity, permission, payment or AI service is present. The role bar and fictional scenes are preview controls. Reset removes the example state for this walkthrough only.
+
+The board and org chart use the existing walkthrough storage key and add per-organization state on first use. The #team/studio, #work/studio and #sources/studio links select the studio example. Run node team-check.cjs and node more-check.cjs for staffing, scope, board, local tracker and cross-workspace checks. Use node look-team.cjs for the studio screenshots at the annotated viewport and smaller and larger widths. All GitHub names, issue numbers and roles on these boards are simulated. No live client or credentials are required.
+
+The planning examples at #projects/studio and #projects/ventures share the current walkthrough storage key. New project plans attach to each organization on demand. The original board stays in the existing workspace. Additional projects each hold a separate local board and tracker. Run node project-check.cjs for capacity, delegation, switching and retention checks. Run node check-views.cjs to capture the portfolio and example project views at four widths.
+
+Open #iris for the Aegean Studio conversation. The built-in image generation tool produced paper-skies.png from the prompt in paper-skies-art.md. The same image is packaged as paper-skies.webp for the offline build. Run node iris-check.cjs for scripted conversation, staffing, board, handoff, replay, paused work, narrow layouts and isolation checks. Run node iris-views.cjs to capture the chat stages. Both use a disposable browser context. The transcript is a local example with a ten-second simulated time jump and a prepared still. No model or remote service runs when the walkthrough opens.

@@ -1,0 +1,84 @@
+<div id="ao-demand-views">
+<style>
+#ao-demand-views{display:grid;gap:14px;min-width:0;container-type:inline-size}
+#ao-demand-views .dv-title{padding-right:76px;display:grid;gap:4px}
+#ao-demand-views .dv-panel{display:grid;gap:11px}
+#ao-demand-views .dv-rows{display:grid;gap:11px}
+#ao-demand-views .dv-row{display:grid;grid-template-columns:30% 1fr;gap:12px;line-height:1.45;align-items:baseline}
+#ao-demand-views .dv-fact{display:flex;align-items:baseline;gap:9px}
+#ao-demand-views .dv-fact:before{content:"";flex:none;width:7px;height:7px;transform:translateY(-1px);border-radius:50%;background:var(--border)}
+#ao-demand-views .dv-fact[data-active="yes"]:before{background:var(--viz-series-1)}
+#ao-demand-views .dv-fact[data-active="hold"]:before{background:var(--viz-series-2)}
+#ao-demand-views .dv-row:first-child .dv-fact{font-weight:500}
+@container(max-width:455px){#ao-demand-views .dv-row{grid-template-columns:1fr;gap:3px}#ao-demand-views .dv-rows{gap:13px}}
+</style>
+<div class="dv-title">
+<h3>Who can see the demand?</h3>
+<span class="text-small text-muted">Simulated Elsa test suite · Three buyers at €4,000 each</span>
+</div>
+<div class="viz-controls">
+<label class="form-label">Offer and timing
+<select class="form-select" id="dv-case">
+<option value="hosted">Hosted tests at cutoff</option>
+<option value="local" selected>Local tests at cutoff</option>
+<option value="taken">Local tests after a rival wins</option>
+</select>
+</label>
+<label class="form-label">View as
+<select class="form-select" id="dv-role">
+<option value="ceo">Your AI CEO</option>
+<option value="buyer">Buyer C’s agent</option>
+<option value="verifier">Buyer association</option>
+</select>
+</label>
+</div>
+<div class="dv-panel">
+<div class="dv-rows" aria-live="polite" aria-atomic="true">
+<div class="dv-row"><span class="text-small text-muted" id="dv-k0">Funding check</span><span class="dv-fact" id="dv-v0" data-active="yes">At least three eligible companies backed this offer.</span></div>
+<div class="dv-row"><span class="text-small text-muted" id="dv-k1">Can I start?</span><span class="dv-fact" id="dv-v1" data-active="hold">Pending final allocation of the funds.</span></div>
+<div class="dv-row"><span class="text-small text-muted" id="dv-k2">Kept private</span><span class="dv-fact" id="dv-v2">Buyer names, maximum budgets and reasons for declining.</span></div>
+</div>
+</div>
+<span class="text-small text-muted">Separate hypothetical rounds · The association verifies replies in this model.</span>
+<script>
+(()=>{
+ const root=document.getElementById('ao-demand-views');
+ const get=id=>root.querySelector('#dv-'+id);
+ const offer=get('case'),role=get('role');
+ const valid=(select,value)=>Array.from(select.options).some(opt=>opt.value===value);
+ function render(){
+  const hosted=offer.value==='hosted',used=offer.value==='taken';
+  const rows={
+   ceo:[
+    ['Funding check',hosted?'The round closed without a verified match.':used?'The earlier funding result is no longer sufficient.':'At least three eligible companies backed this offer.',hosted||used?'hold':'yes'],
+    ['Can I start?',hosted?'No. The reason for the shortfall is unknown.':used?'No. Seek a replacement order before starting.':'Pending final allocation of the funds.','hold'],
+    ['Kept private','Buyer names, maximum budgets and reasons for declining.']
+   ],
+   buyer:[
+    ['My decision',hosted?'Decline privately. No reply sent.':used?'My order went to another approved team.':'Authorize €4,000 for this edition only.',hosted||used?'hold':'yes'],
+    ['Private rule','Workflows must stay inside our environment.'],
+    ['Shared with verifier',hosted?'Nothing about this decision.':used?'The reservation is no longer available.':'One eligible buyer, one live reservation, the exact offer and expiry.']
+   ],
+   verifier:[
+    ['Qualifying records',hosted?'Only A and B submitted eligible replies.':used?'A and B remain. C’s reservation was consumed elsewhere.':'A, B and C each supplied a live €4,000 reservation.',hosted||used?'hold':'yes'],
+    ['Excluded','A second agent for A repeats the same order. D expressed interest without approval.'],
+    ['Report to the CEO',hosted?'Threshold unconfirmed.':used?'Funding must be checked again.':'Threshold met at cutoff. Award still pending.']
+   ]
+  }[role.value];
+  rows.forEach(([label,value,tone],i)=>{get('k'+i).textContent=label;get('v'+i).textContent=value;get('v'+i).dataset.active=tone||'no'});
+ }
+ function restore(snapshot){
+  const s=snapshot?.modelContent;
+  offer.value=valid(offer,s?.round)?s.round:'local';
+  role.value=valid(role,s?.view)?s.view:'ceo';render();
+ }
+ function change(){
+  render();
+  if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{round:offer.value,view:role.value},privateContent:null}).catch(()=>{});
+ }
+ restore(window.openai?.widgetState);
+ offer.addEventListener('change',change);role.addEventListener('change',change);
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals&&'widgetState' in e.detail.globals)restore(e.detail.globals.widgetState)});
+})();
+</script>
+</div>

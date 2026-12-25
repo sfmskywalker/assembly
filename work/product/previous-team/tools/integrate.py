@@ -1,0 +1,35 @@
+from pathlib import Path
+src=Path('previous-team')
+s=(src/'app.js').read_text()
+def repl(a,b):
+ global s
+ assert a in s,a
+ s=s.replace(a,b)
+s=s[:s.index('function team()')] + s[s.index('function decisions()'):]
+repl('function work() {','function workDetails() {')
+repl('    head("Assigned responsibility", e(o.project), e(o.goal)) +','    \'<div class="detailHeading"><h2>Project details</h2></div>\' +')
+repl('    o = org(),\n    t = tp(),\n    m = $("#modal");','    o = org(),\n    t = tp(),\n    m = $("#modal");\n  if (workspaceAction(k, v) !== false) return;')
+repl('  switch (f.id) {','  if (workspaceSubmit(f.id, v) !== false) return;\n  switch (f.id) {')
+repl('  current = r;','  if (["work","team","sources","rules"].includes(r) && n === "studio") s.current=1;\n  current = r;')
+repl('    lock = s.current === 0 ? Math.min(96, o.cap - use) : 0,','    lock = (s.current === 0 ? Math.min(96, o.cap - use) : 0) + reserves(),')
+repl('row("Reserved", "Outstanding operating work", euro(lock))','row("Reserved", "Outstanding operating work", euro(lock-reserves())) + row("Specialists", "Active assignments and pending offers", euro(reserves()),"Users")')
+repl('(s.current === 0 ? 180 : 0) +','((s.current === 0 ? 180 : 0)+reserves()) +')
+repl('        panel(\n          "Scope of this assignment",','        staffingSummary(),\n        panel(\n          "Scope of this assignment",')
+repl('    cols(\n      panel(\n        "Approved sources",','    \'<div class="mb">\'+trackerPanel()+\'</div>\'+cols(\n      panel(\n        "Approved sources",')
+repl('      "Your attention",\n      "Decisions",\n      live','      "Your attention",\n      "Decisions",\n      staffConfig().request ? "A proposed change to the team is waiting for a decision." : live')
+repl('    cols(\n      stack(\n        live','    staffingNotice()+cols(\n      stack(\n        live')
+repl('              "No action needed",','              staffConfig().request?"Other decisions":"No action needed",')
+repl('    head("Founder briefing · " + e(o.name), e(o.project)) +','    head("Founder briefing · " + e(o.name), e(o.project)) + staffingNotice()+')
+repl('decision ? "One decision for you" : "No decision for you"','decision ? "Founder time requested" : staffConfig().request?"Review staffing request":"No decision for you"')
+repl('  if (k === "handover")','  if (k === "handover")')
+repl('  if (k === "acceptWork") {','  if (k === "acceptWork") {')
+repl('      o.person + " accepted the handover with a fresh evidence-only grant.",','      o.person + " accepted the handover with a fresh assignment-only grant.",')
+repl('    event(\n      o.person +','    event(\n      o.person +')
+repl("approved evidence and prepare a comparison.","approved evidence and prepare a comparison.") if False else None
+repl('  if (r === "case" && n !== undefined) s.caseId = ideas[+n] ? +n : 0;', '  if (r === "case" && n !== undefined) s.caseId = ideas[+n] ? +n : 0;')
+repl('  if (k === "close") return m.close();','  if (k === "close") return m.close();')
+Path('app.js').write_text(s)
+b=(src/'build.py').read_text().replace("icons='ArrowRight","icons='List Filter Columns3 UserCog ArrowRight").replace("+(root/'style.css').read_text()+","+(root/'style.css').read_text()+(root/'workspace.css').read_text()+").replace("+(root/'app.js').read_text()+","+(root/'app.js').read_text().removesuffix('render();\\n')+'\\n'+(root/'workspace.js').read_text()+'\\nrender();'+")
+Path('build.py').write_text(b)
+css=(src/'style.css').read_text().replace('.row div:first-child,','.row > div:first-child,')
+Path('style.css').write_text(css)

@@ -1,0 +1,16 @@
+First offer definitively declined. Second offer awaiting reply. { catalog: 'unknown', recording: 'open' }
+An old acceptance is replayed. { catalog: 'committed', recording: 'open' }
+Unknown payment outcome followed by duplicate submission {
+  method: 'provider',
+  offer: 'funded',
+  retired: false,
+  proof: 'eligible',
+  settled: 'pending'
+}
+Process owner tries to learn from self-review. {
+  trial: 'replay',
+  branch: 'none',
+  current: 'v1',
+  open: 'v1',
+  late: false
+}

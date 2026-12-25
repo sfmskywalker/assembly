@@ -1,0 +1,20 @@
+{
+  "consumer": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Api/Endpoints/WorkflowDefinitions/Consumers/Endpoint.cs",
+  "q": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Management/Contracts/IWorkflowReferenceQuery.cs",
+  "ctx": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/components/call-context/use-call-context.ts",
+  "graphedge": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/call-graph/edge-extractor.ts",
+  "disp": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Runtime/Activities/DispatchWorkflow.cs",
+  "reactRun": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowInstances/Client/components/instance-details.tsx",
+  "catalog": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Api/Endpoints/ActivityDescriptors/List/Endpoint.cs",
+  "picker": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows/ActivityPickers/Accordion/ActivityPicker.razor.cs",
+  "packages": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/apps/Elsa.ModularServer.Web/Program.cs",
+  "road": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/ROADMAP.md",
+  "dt": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Core/UIHints/Dropdown/DropDownProps.cs",
+  "defs": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows/Components/WorkflowDefinitionList/WorkflowDefinitionList.razor",
+  "reactdefs": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/pages/list-page.tsx",
+  "metrics": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Core/Telemetry/WorkflowInstrumentation.cs",
+  "defsC": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows/Components/WorkflowDefinitionList/WorkflowDefinitionList.razor.cs",
+  "browsable": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/src/modules/Elsa.Studio.Workflows.Core/Domain/Extensions/ActivityRegistryExtensions.cs",
+  "reactTree": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/studio/react/dotnet/modules/Elsa.ReactStudio.WorkflowDefinitions/Client/call-graph/config.ts",
+  "queryInst": "https://github.com/elsa-workflows/elsa-core/blob/6d53b21572f289358d0f9f741f31f9114f74458d/core/src/modules/Elsa.Workflows.Api/Endpoints/WorkflowInstances/List/Models.cs"
+}

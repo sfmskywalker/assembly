@@ -1,0 +1,411 @@
+.orgBoxes,
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.orgBox,
+.projectTile,
+.planCallout {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.orgBox {
+  display: flex;
+  flex-direction: column;
+}
+.orgBox img {
+  display: block;
+  width: 100%;
+  height: clamp(128px, 15vw, 190px);
+  object-fit: cover;
+}
+.orgBox > div {
+  padding: 23px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.orgBox h2 {
+  margin-top: 15px;
+  font-size: 32px;
+}
+.orgBox .eyebrow {
+  font-size: 10px;
+}
+.orgProjectList {
+  margin: 19px 0 0;
+  flex: 1;
+}
+.orgProjectList button,
+.tileFoot,
+.groupTitle,
+.teamChips,
+.tileFoot > div,
+.tileFoot > span,
+.capacityRow,
+.dayGauge,
+.allocationLine,
+.projectControls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.orgProjectList button {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 560;
+  border-top: 1px solid var(--line);
+}
+.orgProjectList button svg {
+  color: var(--pine);
+}
+.orgProjectList button span {
+  flex: 1;
+}
+.planGrid {
+  grid-template-columns: minmax(0, 1.8fr) minmax(255px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.planSide,
+.planPrimary {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+}
+.planSide a.txt {
+  justify-self: start;
+  margin-left: 4px;
+}
+.planPrimary > .panel + .panel {
+  margin-top: 0;
+}
+.groupTitle {
+  margin: 0 0 11px;
+  color: var(--pine);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.groupTitle span {
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #e6ece9;
+}
+.groupTitle b {
+  font-weight: 680;
+  letter-spacing: -0.01em;
+}
+.projectTile {
+  padding: 20px;
+}
+.projectTile + .projectTile {
+  margin-top: 12px;
+}
+.projectTile h3 {
+  font-size: 20px;
+  font-weight: 620;
+}
+.projectTile > p {
+  margin-top: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.teamChips {
+  margin: 16px 0 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.planChip {
+  font-size: 12px;
+  font-weight: 570;
+  line-height: 1.4;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #e5f2eb;
+  color: #175d53;
+}
+.planChip.color1 {
+  background: #eeedfb;
+  color: #514789;
+}
+.planChip.color2 {
+  background: #e8f0fb;
+  color: #315d84;
+}
+.planChip.color3 {
+  background: #fbecdc;
+  color: #80441d;
+}
+.tileFoot {
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 520;
+  color: var(--dim);
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  flex-wrap: wrap;
+}
+.tileFoot > div {
+  gap: 15px;
+}
+.tileFoot .txt {
+  font-size: 13px;
+}
+.tileFoot > span {
+  gap: 6px;
+}
+.capacityList {
+  margin-top: 13px;
+}
+.capacityRow {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  gap: 9px;
+  padding: 15px 0;
+}
+.capacityRow b {
+  font-size: 14px;
+}
+.dayGauge {
+  gap: 4px;
+}
+.dayGauge i {
+  background: #e1e9e5;
+  height: 8px;
+  flex: 1;
+  border-radius: 3px;
+}
+.dayGauge .taken {
+  background: #287b6d;
+}
+.planSide .panel > p {
+  font-size: 13px;
+}
+.planSide .panel h2 {
+  font-size: 25px;
+}
+.planSide .actions {
+  margin-top: 8px;
+}
+.planCallout {
+  background: #f9efdd;
+  color: #684119;
+  border-color: #efdfbf;
+  padding: 19px;
+}
+.planCallout .eyebrow {
+  color: #8f4b24;
+}
+.planCallout h3 {
+  margin: 10px 0 4px;
+}
+.planCallout p {
+  font-size: 14px;
+  color: #684119;
+}
+.planCallout .actions {
+  margin-top: 12px;
+}
+.planCallout .txt {
+  color: #75431e;
+}
+.programFilter select,
+.projectControls select {
+  padding: 9px 10px;
+  font-size: 14px;
+  max-width: 245px;
+}
+.projectControls {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.projectControls .txt {
+  font-size: 13px;
+}
+.projectControls + .mb,
+.projectControls + .soft {
+  margin-top: 16px;
+}
+.projectControls label {
+  max-width: 100%;
+}
+.projectControls label select {
+  width: 100%;
+}
+.allocation {
+  margin: 18px 0;
+}
+.allocation h3 + p {
+  margin: 4px 0 10px;
+}
+.allocationLine {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  justify-content: space-between;
+}
+.allocationLine small {
+  display: block;
+  font-weight: 450;
+}
+.allocationLine input {
+  max-width: 80px;
+  padding: 8px 10px;
+}
+.allocationLine + .allocationLine {
+  margin-top: 0;
+}
+#capacityResult .txt {
+  color: #6b391c;
+  text-decoration: underline;
+}
+#projectMaker textarea {
+  min-height: 73px;
+}
+#projectMaker input,
+#projectMaker select {
+  font-size: 14px;
+}
+.planError {
+  color: var(--rust);
+  font-size: 14px;
+  margin-top: 8px;
+}
+@media (max-width: 1120px) {
+  .planGrid {
+    gap: 15px;
+    grid-template-columns: minmax(0, 1fr) minmax(236px, 0.53fr);
+  }
+  .projectTile {
+    padding: 16px;
+  }
+  .workBar .switchItem {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  .planSide .panel {
+    padding: 17px;
+  }
+  .orgBox > div {
+    padding: 19px;
+  }
+}
+@media (max-width: 940px) {
+  .planGrid {
+    grid-template-columns: 1fr;
+  }
+  .planSide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .orgBox h2 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 740px) {
+  .orgBoxes {
+    grid-template-columns: 1fr;
+  }
+  .teamHeader .heading + .btn {
+    margin-top: 12px;
+  }
+  .planSide {
+    grid-template-columns: 1fr;
+  }
+  .orgBox img {
+    height: 165px;
+  }
+  .projectControls select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  .workBar .toggleStrip .switchItem {
+    font-size: 12px;
+    padding: 9px 10px;
+    gap: 5px;
+  }
+  .workBar .toggleStrip .switchItem svg {
+    width: 15px;
+  }
+  .programFilter {
+    width: 100%;
+  }
+  .programFilter select {
+    max-width: none;
+  }
+  .orgBox h2 {
+    font-size: 28px;
+  }
+  .projectTile h3 {
+    font-size: 18px;
+  }
+  .projectTile .between {
+    gap: 8px;
+  }
+  .tileFoot {
+    gap: 12px;
+  }
+  .tileFoot > span {
+    flex: 1 1 124px;
+  }
+  .projectControls label {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .projectControls {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 390px) {
+  .workBar .toggleStrip .switchItem svg {
+    display: none;
+  }
+  .workBar .toggleStrip .switchItem {
+    padding: 10px;
+  }
+  .orgBox > div {
+    padding: 15px;
+  }
+  .orgBox .between {
+    gap: 8px;
+  }
+  .planChip {
+    font-size: 11.5px;
+  }
+}
+.portfolioBrief {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--dim);
+  margin: -8px 0 24px;
+}
+.portfolioBrief span + span {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+#manualPlan {
+  margin: 16px 0;
+}
+#manualPlan summary {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--pine);
+}
+#projectMaker input[readonly] {
+  color: var(--dim);
+  background: var(--paper);
+}

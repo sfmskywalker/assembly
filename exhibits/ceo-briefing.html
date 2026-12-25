@@ -1,0 +1,57 @@
+<div id="ao-brief" class="viz-dotted-background">
+  <style>
+    #ao-brief {padding:15px 10px; font-family:system-ui,sans-serif}
+    #ao-brief .org {--paper:light-dark(#fffefa,#182829);--ink:light-dark(#132f35,#f4f4eb);--dim:light-dark(#52686a,#b1c9c6);--line:light-dark(#dce1dc,#3d5757);--bg:light-dark(#102d32,#092022);--hero:light-dark(#fdfbf4,#fffdf5);--gold:light-dark(#ffdf98,#ffdb8d);--accent:light-dark(#0b6358,#88d4c2);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:680px;margin:auto;overflow:hidden}
+    #ao-brief .bar,#ao-brief .by,#ao-brief .last {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #ao-brief .bar,#ao-brief .last {justify-content:space-between;padding:15px 21px}
+    #ao-brief .bar b {font:600 19px/1.1 Georgia,serif;letter-spacing:-.7px}
+    #ao-brief small {font-size:12px;color:var(--dim)}
+    #ao-brief .pitch {padding:21px 23px 24px;color:var(--hero);background:var(--bg)}
+    #ao-brief .by {font-size:12px;color:var(--gold);font-weight:550;gap:9px}
+    #ao-brief .by span {display:grid;place-items:center;background:var(--gold);color:var(--bg);border-radius:50%;width:28px;height:28px;font-size:13px;font-weight:650}
+    #ao-brief h2 {font:normal clamp(23px,4vw,31px)/1.13 Georgia,serif;letter-spacing:-.75px;color:var(--hero);max-width:31ch;margin:15px 0 9px}
+    #ao-brief p {font:400 14px/1.5 system-ui,sans-serif;margin:0;color:var(--hero);max-width:68ch;text-wrap:pretty}
+    #ao-brief .last {font-size:13px;gap:6px 20px}
+    #ao-brief .last b {color:var(--accent);font-weight:620}
+    #ao-brief .control {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:13px 21px;border-top:1px solid var(--line)}
+    #ao-brief .control label {color:var(--dim);font-size:12px;font-weight:500}
+    #ao-brief select {appearance:auto;flex:1;min-width:0;width:100%;max-width:100%;font-size:13px;color:var(--ink);background:var(--paper);padding:8px;border:1px solid var(--line);border-radius:7px}
+    @media(max-width:465px){#ao-brief{padding:9px 3px}#ao-brief .bar,#ao-brief .last,#ao-brief .pitch,#ao-brief .control{padding:16px}#ao-brief .control{display:grid;grid-template-columns:1fr}#ao-brief select{font-size:14px;min-height:44px}}
+  </style>
+  <section class="org" aria-label="Founder briefing preview">
+    <div class="bar"><b>Fund an Elsa Feature</b><small>Founder view · Simulation</small></div>
+    <div aria-live="polite">
+      <div class="pitch">
+        <div class="by"><span>M</span>Mira · AI CEO</div>
+        <h2 id="ao-title"></h2>
+        <p id="ao-note"></p>
+      </div>
+      <div class="last"><span id="ao-fact"></span><b id="ao-next"></b></div>
+    </div>
+    <div class="control">
+      <label for="ao-outcome">Example outcome</label>
+      <select id="ao-outcome" class="cursor-interaction">
+        <option value="split">A buyer wants different terms</option>
+        <option value="solved">Existing tools solve it</option>
+        <option value="personal">A buyer asks for Sipke</option>
+        <option value="match">All three orders qualify</option>
+      </select>
+    </div>
+  </section>
+  <script>
+    (()=>{
+      const root=document.getElementById('ao-brief'), find=id=>root.querySelector('#ao-'+id), input=find('outcome');
+      const scenes={
+        split:['Two companies agree. The third wants automatic retries.','I kept retries out of the tracing feature. I’m checking with another team that already opted in to hear about this work.','2 of 3 provisional orders','No decision for you'],
+        solved:['Their current viewer solved it.','The operator found the third run unaided. I closed this lead, saved the workaround and moved on to workflow dependencies.','No offer issued','No decision for you'],
+        personal:['One buyer wants a workshop with you.','I recommend a session with our engineering lead. I’ve made no promise about your time and I’m still looking for a third buyer.','Only the workshop is on hold','One decision for you'],
+        match:['All three orders held at the cutoff.','I verified the buyers were independent and the same terms still applied. The delivery lead accepted the brief. I’ll report back after independent review.','3 confirmed orders · €0 collected','No decision for you']
+      };
+      function show(value){input.value=Object.hasOwn(scenes,value)?value:'split';['title','note','fact','next'].forEach((key,i)=>find(key).textContent=scenes[input.value][i])}
+      const restore=state=>show(state?.modelContent?.outcome??state?.outcome);
+      restore(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals',ev=>{const g=ev.detail?.globals;if(g&&'widgetState' in g)restore(g.widgetState)});
+      input.addEventListener('change',()=>{show(input.value);if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{outcome:input.value},privateContent:null}).catch(()=>{})});
+    })()
+  </script>
+</div>

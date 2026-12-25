@@ -1,0 +1,14 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+/.local/
+/work/tmp/
+*.log
+*.err
+.env
+.env.*
+/work/funding-scan/*.jsonl
+/work/funding-scan/responses/

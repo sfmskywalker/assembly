@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>Organizations · Continuity walkthrough</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193637;--pine:#0a615b;--muted:#4e6664;--line:#cbd6cc;--paper:#f9f8f2;--rust:#994127;--pale:#e5eee7}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c06d20;outline-offset:4px}
+button,select,summary{touch-action:manipulation}
+header,.inside{width:min(1110px,91vw);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0}
+.brand,.row,.actions,nav,.control,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:25px Georgia,serif;letter-spacing:-.7px;gap:9px}
+.legend{color:var(--muted);font-size:13px;gap:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend span:before{content:'';width:7px;height:7px;border-radius:99px;background:#b77131}
+.link{color:var(--pine);text-decoration:underline;text-underline-offset:4px;font-weight:600;line-height:1.55}
+nav{gap:30px;border-bottom:1px solid var(--line);margin-top:7px}
+nav button{padding:10px 0 15px;border-bottom:3px solid transparent;color:var(--muted);font-weight:550;font-size:15px}
+nav button[aria-pressed=true]{border-bottom-color:var(--pine);color:var(--pine)}
+nav button:hover,.link:hover{color:var(--rust)}
+.control{padding:18px 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:10px}
+.control label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+small,.small{font-size:14px;color:var(--muted)}
+.kicker{font-size:11.5px;line-height:1.6;letter-spacing:1.55px;font-weight:700;color:var(--pine);text-transform:uppercase}
+.rust{color:var(--rust)}
+select{display:block;max-width:100%;border-radius:8px;padding:8px 26px 8px 10px;background:#fffef9;border:1px solid #b9c9bf;font-size:14px;font-weight:550;min-height:40px}
+main{padding-bottom:32px}
+.spread{display:grid;grid-template-columns:1.12fr .88fr;gap:6.5%;align-items:center;padding:36px 0}
+.copy{max-width:570px;min-width:0}
+h1,h2,h3,p,blockquote,figure{margin:0}
+h1{font:400 clamp(38px,4vw,55px)/1.07 Georgia,serif;letter-spacing:-1.6px;margin:17px 0 21px;text-wrap:balance}
+h2{font:400 28px/1.18 Georgia,serif;letter-spacing:-.6px}
+h3{font-size:16px;line-height:1.35}
+p{margin-top:13px;color:var(--muted);max-width:70ch}
+.copy>p:first-of-type{color:var(--ink);font-size:18px;line-height:1.5}
+blockquote{margin-top:19px;border-left:3px solid #cfb474;padding:2px 0 2px 17px;font:italic 20px/1.4 Georgia,serif}
+.actions{margin-top:23px;gap:12px 19px}
+.primary,.secondary{padding:11px 17px;min-height:45px;border-radius:9px;background:var(--pine);color:white;font-weight:600;font-size:15px;line-height:1.42;text-align:left}
+.primary:hover{background:#084c49}
+.secondary{background:none;color:var(--pine);border:1px solid #89aba1}
+.secondary:hover{background:var(--pale)}
+.status{color:var(--pine);font-weight:600;margin-top:18px;font-size:14px}
+.status.alert{color:var(--rust)}
+.panel{padding:26px 28px;border-radius:16px;background:var(--pale);min-width:0}
+.panel .kicker{margin-bottom:14px}
+.panel hr{border:0;border-top:1px solid #b7cac1;margin:18px 0}
+.panel p{font-size:15px}
+.panel .row{justify-content:space-between;gap:10px}
+.flow{margin-top:22px}
+.node{background:#fffef9;padding:14px 18px;border:1px solid #becdc1;border-radius:10px}
+.flow .node p{margin:5px 0 0}
+.node label{font-size:15px;font-weight:600}
+.connector{height:42px;border-left:1.5px solid var(--pine);margin-left:26px;display:flex;align-items:center;position:relative;padding-left:14px;font-size:13px;color:var(--pine)}
+.connector:after{content:'';position:absolute;bottom:2px;left:-4.6px;width:7px;height:7px;transform:rotate(45deg);border-right:1.5px solid var(--pine);border-bottom:1.5px solid var(--pine)}
+output{font:25px Georgia,serif;display:block;padding:4px 0 2px}
+figure{min-width:0;max-width:420px;justify-self:center;width:100%}
+img{display:block;width:100%;border-radius:13px;max-height:448px;object-fit:cover;object-position:center 55%}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--muted)}
+.funds{display:grid;grid-template-columns:1fr auto;gap:9px 14px;padding:18px 0 0;align-items:baseline;font-variant-numeric:tabular-nums}
+.funds strong{text-align:right}
+.balance{font:34px Georgia,serif}
+.lane{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line)}
+details{min-width:0}
+summary{cursor:pointer;list-style:none;padding:18px 0;color:var(--pine);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:23px;font-weight:400}
+details[open] summary:after{content:'−'}
+li{padding:0 0 13px 6px;font-size:15px;color:var(--muted)}
+li strong{color:var(--ink)}
+ol,ul{margin:0 0 6px;padding-left:19px}
+footer{padding-top:17px;color:var(--muted);border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:820px){.spread{grid-template-columns:1fr;gap:26px;padding:24px 0}.panel,.copy,figure{max-width:100%}figure{width:min(100%,425px)}.lane{display:block}details+details{border-top:1px solid var(--line)}.control .small{font-size:13px}h1{max-width:22ch}}
+@media(max-width:520px){header{flex-wrap:wrap;padding:16px 0 10px;gap:6px}.legend{width:100%;justify-content:space-between}.brand{font-size:23px}nav{justify-content:space-between;gap:5px}nav button{font-size:14px;padding:10px 0}main{padding-bottom:12px}.control{padding:12px 0}.control label{display:grid;width:100%;gap:5px}.control select{width:100%}.copy>p:first-of-type{font-size:17px}.panel{padding:19px 16px}.actions{gap:10px}h1{font-size:36px;margin:13px 0 16px}footer{gap:5px}.kicker{font-size:11px}.actions button{min-height:44px}.node{padding:12px}.brand svg{width:27px}}
+
+.spread{padding:30px 0;gap:4.5%}
+nav{gap:8px 26px}
+.rows{margin-top:16px}
+.item{border-top:1px solid #becdc1;padding:9px 0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.item strong{text-align:right}
+.item .rust{color:var(--rust)}
+.event,.trail{padding:20px 0;border-top:1px solid var(--line)}
+.event .row{justify-content:space-between}
+.actions{margin-top:14px;gap:10px}
+.prevent{color:var(--rust);margin-top:16px;font-size:14px}
+.prevent strong{margin-right:5px}
+.trail h3{margin-bottom:5px}
+.terms{border-top:1px solid var(--line)}.terms p{margin:0 0 16px;max-width:85ch;font-size:15px}
+.trail [role=status]{color:var(--muted);font-size:15px}
+.trail summary{padding:10px 0;font-size:14px}
+@media(max-width:820px){.spread{gap:20px}.legend{gap:9px}nav{justify-content:flex-start;gap:0 20px}.item{font-size:14px;padding:6px 0}.event .actions button{text-align:left}.panel p{font-size:14px}.item strong{text-align:left}}
+@media(max-width:520px){header .legend span{width:100%}header .legend{justify-content:space-between}nav{gap:0 16px}.spread{padding:22px 0}nav button{padding:8px 0;font-size:14px}.item{gap:4px 10px}.panel{padding:16px}.actions{display:grid}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#115653"/><path d="M7 22L16 7l9 15M7 22h18" stroke="#fef9eb" stroke-width="1.25" fill="none"/><g fill="#f3cb73"><circle cx="7" cy="22" r="3"/><circle cx="25" cy="22" r="3"/><circle cx="16" cy="7" r="3"/></g></svg>Organizations</div>
+ <div class="legend"><span>Simulated walkthrough</span><a class="link" href="walkthrough.html">← First walkthrough</a><button class="link" id="reset">Reset example</button></div>
+</header>
+<div class="inside">
+<nav aria-label="Continuity cases"></nav>
+<div id="update-warning" role="status" class="status alert" hidden>This example changed in another tab. The latest version is shown. Your action was not applied.</div><main id="stage"></main>
+<footer><span>Private study · Fictional events · No external actions</span><span id="where"></span></footer>
+</div>
+<script>
+const months=['January','February','March','April'];
+const cases=['Every month','Changing hands','Shared budget','Learning','Outside specialist','Shared funding'];
+const startCase=i=>[
+ {m:1,pause:false,delivery:[0,null,null],next:false},
+ {owner:'Mira',receipt:'unknown',sends:1,held:false,cleared:false,verified:false},
+ {catalog:'open',recording:'open',seq:{catalog:0,recording:0}},
+ {trial:'proposal',branch:'none',current:'v1',open:'v1',late:false},
+ {method:'provider',offer:'draft',retired:false,alternate:false,proof:'none',settled:'none',attempt:0},
+ {earlier:true,extra:'',source:'live',result:'open'}
+][i];
+const qualifies=v=>6000+(v.earlier?4000:0)+(v.extra==='firm'?2000:0)>=12000;
+const prices={catalog:180,recording:200};
+const free=v=>300-Object.keys(prices).reduce((n,k)=>n+(v[k]==='open'?0:prices[k]),0);
+const who=v=>v.owner==='Manager'?'Accountable manager':v.owner;
+function options(i,v){
+ const out=[];
+ const add=(code,label,desc,change,reason='')=>out.push({code,label,desc,change,reason});
+ if(i===0){
+   if(v.m<3)add('next',v.m===1?'Advance to March':'Advance to April','See what survives the boundary.',w=>w.m++);
+   v.delivery.forEach((value,k)=>{
+    if(k<=v.m&&value===null)add('deliver'+k,'Verify '+months[k],'Close only this report.',w=>w.delivery[k]=v.m);
+   });
+   if(!v.pause)add('pause','Pause new work','Keep existing promises on the calendar.',w=>w.pause=true);
+   else add('resume','Resume new work','Recheck the agreement before adding work.',w=>w.pause=false);
+   if(!v.next)add('renew','Accept April renewal','Simulate both parties agreeing to another month.',w=>{w.next=true;w.delivery.push(null)},v.pause?'New commitments are paused.':'');
+   add('repeat','Replay February trigger','Use the same period and agreement. No second report.',()=>{});
+ }
+ if(i===1){
+   if(v.owner==='Mira')add('leave','Mira leaves the team','The manager holds the open review and uncertain delivery.',w=>w.owner='Manager');
+   if(v.owner==='Manager'){
+     add('assign','Noor accepts the handover','Noor receives the report and the unresolved delivery check.',w=>w.owner='Noor');
+     add('stale','Let Mira finish the review','',()=>{},'Mira’s grant ended on departure.');
+   }
+   if(v.owner==='Noor'&&!v.held)add('grant','Confirm Noor’s delivery authority','The role owner issues a separate grant for this report.',w=>w.held=true);
+   if(v.owner!=='Mira'&&v.receipt==='unknown'){
+     add('found','Recipient confirms delivery','Match the receipt to report 18 and this recipient.',w=>w.receipt='found');
+     add('absent','Recipient confirms non-delivery','The recipient confirms that the first attempt failed.',w=>w.receipt='absent');
+   }
+   if(v.receipt!=='found')add('retry','Retry the delivery','Use the same obligation and report version.',w=>{w.sends++;w.receipt='found'},v.receipt==='unknown'?'Check the first attempt before retrying.':!v.held?'The successor needs delivery authority.':'');
+   if(v.owner==='Noor'&&v.receipt==='found'&&!v.cleared)add('return','Return to independent review','Noor attaches the receipt and requests recheck.',w=>w.cleared=true,!v.held?'The role owner must confirm Noor’s authority first.':'');
+   if(v.cleared&&!v.verified){
+     add('review','Tess verifies the handover','An independent reviewer checks the report and receipt.',w=>w.verified=true);
+     add('self','Noor verifies own submission','',()=>{},'This agreement requires a different reviewer.');
+   }
+ }
+ if(i===2){
+   for(const k of Object.keys(prices)){
+    const ref=k+'-'+(v.seq[k]+(v[k]==='open'?1:0));
+    const name=k==='catalog'?'catalog pilot':'recording session';
+    if(v[k]==='open')add('hold-'+ref,'Reserve €'+prices[k]+' for the '+name,'Both teams initially saw €300 available.',w=>{w.seq[k]++;w[k]='held'},free(v)<prices[k]?'Only €'+free(v)+' remains available.':'');
+    if(v[k]==='held'){
+      add('send-'+ref,'Issue the offer · '+v.seq[k],'The recipient’s response is unknown. The money remains reserved.',w=>w[k]='unknown');
+      add('release-'+ref,'Withdraw the unused reservation','No offer has gone out.',w=>w[k]='open');
+    }
+    if(v[k]==='unknown'){
+      if(v.seq[k]>1)add('stale-'+ref,'Apply a reply to an earlier reservation','',()=>{},'The reply belongs to a different offer. Keep it as history.');
+      add('accept-'+ref,'Recipient accepted offer '+v.seq[k],'Convert the hold to a commitment once.',w=>w[k]='committed');
+      add('decline-'+ref,'Recipient declined offer '+v.seq[k],'The offer is conclusively closed. Release the hold.',w=>w[k]='open');
+      add('expire-'+ref,'Release after a timeout','',()=>{},'An issued offer may already have been accepted.');
+    }
+   }
+ }
+ if(i===3){
+   if(v.trial==='proposal')add('replay','Replay a past handover','Test the proposal against a case in which the first available reviewer wrote the change.',w=>w.trial='replay');
+   if(v.trial==='replay'){
+    add('hypothesis','Try selecting a different reviewer','A hypothetical choice in replay only.',w=>{w.branch='independent';w.trial='replayed'});
+    add('unsafe','Use the first available reviewer','',()=>{},'The proposed rule would allow self-review.');
+   }
+   if(v.trial==='replayed'){
+    add('trial','Trial the revised procedure','A process owner authorizes a limited test on a new case.',w=>w.trial='testing');
+    add('publish','Adopt from replay','',()=>{},'A prediction cannot count as observed trial evidence.');
+   }
+   if(v.trial==='testing'){
+    add('good','Trial returns an independent review','The reviewer requests a change. The routing worked.',w=>w.trial='evidence');
+    add('bad','Trial loses a handover','Stop the trial and restore the pending request to its manager.',w=>{w.trial='failed';w.late=true});
+   }
+   if(v.trial==='evidence')add('adopt','Process owner adopts v2','New cases use v2. The earlier review stays with v1.',w=>{w.trial='active';w.current='v2'});
+   if(v.trial==='active')add('regress','A new review goes unanswered','The agreed stop condition is reached. Route its recovery to the manager.',w=>{w.trial='rolled back';w.current='v1';w.late=true});
+   if(v.late)add('recover','Independent reviewer accepts','The manager secures a replacement without dropping the pending case.',w=>{w.late=false;w.trial='recovered'});
+ }
+ if(i===4){
+   if(v.offer==='draft'){
+     add('verify','Verify the specific offer','Check the company, representative, current authority, scope, fee and dispute terms.',w=>w.offer='verified');
+     add('unverified','Authority cannot be confirmed','Keep the offer on hold until the company confirms it independently.',w=>w.offer='questioned');
+     add('swap',v.method==='provider'?'Compare conditional settlement':'Compare a trusted intermediary','Change the illustrative assurance method.',w=>w.method=w.method==='provider'?'ledger':'provider');
+   }
+   if(v.offer==='questioned')add('reissue','Obtain a fresh company confirmation','Verify the exact replacement offer, amount and recipient.',w=>w.offer='verified');
+   if(v.offer==='verified')add('lapse','Representative’s authority expires','The unsigned offer must be confirmed again before work starts.',w=>w.offer='questioned');
+   if(v.offer==='verified')add('fund','Confirm funding and accept','The specialist verifies sufficient locked funds for this agreement and accepts.',w=>w.offer='funded');
+   if(['verified','questioned'].includes(v.offer))add('early','Start the review','',()=>{},'Funding and verified authority are both required by these terms.');
+   if(v.offer==='funded'&&!v.retired&&v.settled!=='confirmed')add('replace','The hiring agent leaves','The organization remains responsible for the accepted agreement.',w=>w.retired=true);
+   if(v.offer==='funded'&&v.proof==='none'){
+    add('receipt','Record a delivery receipt','The agreed recipient acknowledges the exact report and invoice. The review period starts.',w=>w.proof='received');
+   }
+   if(v.offer==='funded'&&v.proof==='none')add('missing','Delivery deadline passes without a receipt','An unacknowledged submission and a missed delivery look alike. The agreed fallback must check.',w=>w.proof='missing');
+   if(v.proof==='missing'){
+     add('file','Confirm filing with the independent recipient','The specialist retained an accepted, timely filing for this report and invoice. Use the original receipt time.',w=>w.proof='received');
+     add('contest','Refer the missing delivery','The neutral reviewer checks both accounts under the agreed non-delivery terms.',w=>w.proof='disputed');
+     add('auto-refund','Refund on silence','',()=>{},'A missing receipt alone cannot establish that the specialist failed to deliver.');
+   }
+   if(v.proof==='received'){
+     add('accept','Client accepts the report','The provider or contractor may now submit a release request.',w=>w.proof='accepted');
+     add('dispute','Client disputes the report','Stop ordinary release and refer the evidence to the agreed reviewer.',w=>w.proof='disputed');
+     add('window','Review period ends unchallenged','These sample terms allow a claim after verified expiry. No money moves on the clock alone.',w=>w.proof='eligible');
+     add('pay-now','Pay on receipt alone','',()=>{},'Delivery alone does not satisfy the agreed release terms.');
+   }
+   if(v.proof==='received')add('incomplete','Review records disagree','The deadline passed but a timely objection may be missing. Hold the claim while reconciling records.',w=>w.proof='uncertain');
+   if(v.proof==='uncertain'){
+     add('reconciled','Confirm a timely objection','The agreed dispute record shows a timely objection.',w=>w.proof='disputed');
+     add('no-objection','Confirm no timely objection','The parties reconcile the review record and confirm the window closed without dispute.',w=>w.proof='eligible');
+     add('submit','Submit a payout claim','',()=>{},'Check the dispute record before treating silence as expiry.');
+   }
+   if(v.proof==='disputed'){
+     if(!v.alternate)add('substitute','Reviewer is unavailable','The named alternate accepts the case at the agreed deadline. The dispute and evidence stay intact.',w=>w.alternate=true);
+    add('award','Reviewer rules for the specialist','The dispute is resolved. A payout can be requested.',w=>w.proof='award');
+    add('refund','Reviewer rules for the client','The dispute is resolved. A refund can be requested.',w=>w.proof='refund');
+    add('window','Review period ends','',()=>{},'An open dispute prevents the ordinary timeout claim.');
+   }
+   if(['accepted','eligible','award','refund'].includes(v.proof)&&v.settled==='none')
+     add('submit-'+(v.attempt+1),v.proof==='refund'?'Submit refund request':'Submit release request','Record an attempt. Wait for independent confirmation.',w=>{w.attempt++;w.settled='pending'});
+   if(v.settled==='pending'){
+     add('failed-'+v.attempt,'Confirm no transfer took place','Reconcile the failed attempt. The original entitlement remains open.',w=>w.settled='none');
+     add('confirm-'+v.attempt,'Confirm settlement','Match the settlement record to this offer and beneficiary.',w=>w.settled='confirmed');
+     add('submit-'+v.attempt,'Repeat the request','',()=>{},'The first outcome is unknown. Reconcile it before trying again.');
+   }
+ }
+ if(i===5){
+   if(v.result!=='open')return out;
+   if(v.source==='unresolved'){
+     add('restore','Reconcile all eligible commitments','The agreed independent record confirms the commitments in force at the cutoff.',w=>w.source='checked');
+     add('reject','Unable to substantiate by the fallback deadline','The terms release the conditional promises. No service is launched.',w=>w.result='released');
+     add('start','Treat the earlier indication as final','',()=>{},'The deadline passed with conflicting evidence. The funding condition is unverified.');
+     return out;
+   }
+   if(v.source==='checked'){
+     add('finish','Apply the verified result','Resolve the condition against the reconciled cutoff record.',w=>w.result=qualifies(w)?'activated':'released');
+     return out;
+   }
+   if(!v.extra)add('interest','A further buyer expresses interest','An expression of interest carries no funding authority.',w=>w.extra='interest');
+   if(v.extra!=='firm')add('pledge','Make the additional pledge binding','The authorized buyer commits for this service, period and funding condition.',w=>w.extra='firm');
+   if(v.earlier)add('withdraw','Withdraw an earlier pledge','The agreement permits withdrawal before the cutoff. The previous indication is now stale.',w=>w.earlier=false);
+   else add('restore-pledge','Replace the withdrawn pledge','A new, eligible pledge replaces the withdrawn one.',w=>w.earlier=true);
+   add('duplicate','Receive the same pledge twice','The reference is already present. The duplicate adds nothing.',()=>{});
+   add('conflict','Records disagree at the cutoff','Freeze the decision. Reconcile evidence effective at the cutoff before taking any action.',w=>w.source='unresolved');
+   add('close','Reach the agreed cutoff','Apply the agreement to the commitments still in force. Only a verified, sufficient pool activates the service obligation.',w=>w.result=qualifies(w)?'activated':'released');
+   add('early-start','Make the service unconditional now','',()=>{},'The agreement calls for a final check at the cutoff. An earlier indication can change.');
+ }
+ return out;
+}
+function applyEvent(i,v,code){
+ const a=options(i,v).find(o=>o.code===code);
+ if(!a||a.reason)return v;
+ const w=JSON.parse(JSON.stringify(v));
+ a.change(w);
+ return w;
+}
+function fromLog(i,log){
+ return log.reduce((v,event)=>applyEvent(i,v,event),startCase(i));
+}
+const q=x=>document.querySelector(x);
+const key='responsibility-examples-2026-v2';
+let tab=0,logs=cases.map(()=>[]);
+function refresh(start){try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&Number.isInteger(saved.tab)&&cases[saved.tab]&&Array.isArray(saved.logs)&&[5,cases.length].includes(saved.logs.length)&&saved.logs.every(l=>Array.isArray(l)&&l.every(x=>typeof x==='string'))){if(start)tab=saved.tab;logs=cases.map((_,i)=>saved.logs[i]||[]);}
+}catch{} }
+refresh(true);
+const sections=['monthly','handover','budget','learning','specialist','funding'];
+const selected=sections.indexOf(location.hash.slice(1));
+if(selected>=0)tab=selected;
+window.addEventListener('hashchange',()=>{const i=sections.indexOf(location.hash.slice(1));if(i>=0&&i!==tab){refresh(false);tab=i;paint('h1')}});
+let busy=false;
+function onAction(type,dispatch){
+ document.addEventListener(type,e=>{
+   if(busy||!e.target.closest(type==='click'?'button':'select'))return;
+   const active=tab,previous=JSON.stringify(logs[tab]);
+   busy=true;
+   const apply=()=>{
+     const warn=document.getElementById('update-warning');
+     warn.hidden=true;
+     refresh(false);
+     if(active!==tab||previous!==JSON.stringify(logs[tab])){
+       warn.hidden=false;
+       paint('h1');
+       return;
+     }
+     dispatch(e);
+     save();
+   };
+   if(navigator.locks){navigator.locks.request(key,apply).finally(()=>{busy=false})}
+   else{try{apply()}finally{busy=false}}
+ });
+}
+try{localStorage.getItem(key);q('#where').textContent='Progress stays in this browser'}
+catch{q('#where').textContent='Session only · Browser storage unavailable'}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({tab,logs}));q('#where').textContent='Example progress saved in this browser'}
+ catch{q('#where').textContent='Session only · Browser storage unavailable'}
+}
+function line(name,val,tone=''){return `<div class="item"><span>${name}</span><strong class="${tone}">${val}</strong></div>`}
+function card(label,ttl,rows,note){return `<aside class="panel"><div class="kicker">${label}</div><h2>${ttl}</h2><div class="rows">${rows}</div><p>${note}</p></aside>`}
+function brief(k,h,p,d,aside){return `<div class="spread"><section class="copy"><div class="kicker">${k}</div><h1 tabindex="-1">${h}</h1><p>${p}</p><p>${d}</p></section>${aside}</div>`}
+function view(i,v){
+ if(i===0){
+  const late=v.delivery.filter((x,k)=>k<v.m&&x===null).length;
+  const done=v.delivery.every(x=>x!==null);
+  const title=late?(late===1?'A report is overdue.':'Two reports are overdue.'):done?(v.next?'April is complete.':'The quarter is complete.'):v.delivery[v.m]===null?months[v.m]+' is still open.':months[v.m]+' is verified. '+months[v.delivery.indexOf(null)]+' is next.';
+  const exp=v.pause?'New commitments are paused. The service manager still owns every report already promised.':v.next?'Both parties agreed to April. That adds one delivery to the agreement.':'The agreement ends in March. April needs its own renewal.';
+  return brief('Aster · Monthly catalog reports · '+months[v.m],title,'One report per month, due at month end. A new month opens its own report, even when the previous one is late.',exp,
+    card('Service manager · 2027','Delivery history',v.delivery.map((x,k)=>line(months[k],x===null?(k<v.m?'Overdue':k===v.m?'Due this month':'Scheduled'):x>k?'Late · '+months[x]:'Verified',k<v.m&&x===null?'rust':'')).join('')+(!v.next?line('April','No agreement'):''),
+    'Replaying a monthly reminder must leave the number of reports unchanged. Late delivery keeps its original due month.'));
+ }
+ if(i===1){
+  const title=v.verified?'The obligation is closed.':v.cleared?'Tess has the recheck.':v.owner==='Mira'?'A delivery went quiet.':v.owner==='Manager'?'The manager has the handover.':!v.held?'Noor has the work.':v.receipt==='found'?'A receipt is on file.':v.receipt==='absent'?'One retry is authorized.':'Check before sending again.';
+  return brief('Engineering · Client report 18',title,'Mira sent a private report to a client. The connection dropped before the receipt arrived. A replacement needs to know whether it actually got there.',
+   v.verified?'Tess checked the report and its matching receipt. The manager closed this delivery.':v.owner==='Mira'?'Mira is about to leave. Her authority ends when she goes. The report remains owed.':v.held?'Noor has authority for this report. Tess must still verify the delivery independently.':'The manager keeps the evidence and next action together. Noor needs a separate grant to act.',
+   card('Report 18 · Exact version','Handover record',line('Responsible now',v.verified?'Closed':v.cleared?'Tess':who(v))+line('Noor’s grant',v.held?'Confirmed':'None')+line('Delivery attempts',v.sends)+line('Recipient evidence',({unknown:'Unknown',absent:'Not received',found:'Matched receipt'})[v.receipt])+line('Independent check',v.verified?'Verified':v.cleared?'Requested':'Outstanding'), 'The manager can check the recipient’s record while finding a replacement.'));
+ }
+ if(i===2){
+  const chosen=Object.keys(prices).find(k=>v[k]!=='open');
+  const held=chosen?v[chosen]:'none';
+  const label={open:chosen?'Insufficient funds':'Available to request',held:'Reserved',unknown:'Awaiting answer',committed:'Committed'};
+  return brief('Venture office · Shared resources',chosen?'One promise changes both budgets.':'Two teams see the same €300.','The catalog team needs €180. The studio needs €200 for a recording session. Either fits on its own. Together they would exceed the limit by €80.',
+   ({none:'Try either team first. Check how much the other team can still promise.',held:'The first team now has a reservation. It can release it before issuing an offer.',unknown:'The offer may already have been accepted. Keep the reservation until the outcome is known.',committed:'Acceptance converts the reservation into an obligation. The same amount counts once against the limit.'})[held],
+   card('Operating limit · €1,000','€'+free(v)+' still available',line('Already promised','€700')+line('Catalog · €180',label[v.catalog])+line('Recording · €200',label[v.recording]),
+   'The limit applies to both teams. Only the competing commitment waits. Other agreed work continues.'));
+ }
+ if(i===3){
+  const t=v.trial;
+  const prompts={
+   proposal:['Can a faster review stay independent?','The team proposes sending a replacement review to the first available engineer. A previous case puts that shortcut to the test.'],
+   replay:['The author would review their own work.','The first available engineer wrote the change. The proposed shortcut conflicts with a binding requirement.'],
+   replayed:['A better candidate for a trial.','In the replay you selected the next qualified independent reviewer. A quicker handover is a prediction. Only a separate trial can test it.'],
+   testing:['A limited trial is running.','The authorized process owner assigned one new review to the revised procedure. The original reviewer’s verdict remains unchanged.'],
+   evidence:['A change request is a valid result.','The new reviewer asked for a correction. That is evidence the handoff worked, regardless of the verdict. One trial cannot establish a lasting improvement.'],
+   failed:['The trial stopped.','A request was missed. The manager owns the recovery and the standing procedure remains in force.'],
+   active:['New cases use the revised procedure.','The process owner adopted v2. Earlier work keeps its original procedure. A missed acknowledgment triggers a return to v1.'],
+   'rolled back':['The previous procedure is back.','An unanswered request triggered the stop rule. Its manager still owes a recheck, even though future cases return to v1.'],
+   recovered:['The handover has a new owner.','An independent reviewer took the pending request. It stays open until the reviewer provides a verdict.']};
+  return brief('Engineering · Practice review',prompts[t][0],prompts[t][1],'The team can improve the route to a reviewer. Each reviewer still decides the merits of the case.',
+   card('Recorded case · Remains intact','Independent review',line('Historical outcome','Changes requested')+line('Replay choice',v.branch==='none'?'None':'Independent reviewer')+line('Prediction',v.branch==='none'?'None':'Faster handover')+line('Earlier open case',v.open)+line('New cases',v.current)+line('Recovery',v.late||t==='failed'?'Manager owns it':t==='recovered'?'Reviewer accepted':'None due'),
+    'Replay affects no real assignment. A trial requires its own authority. Neither changes the independence rule.'));
+ }
+ if(i===5){
+  const done=v.result!=='open',yes=v.result==='activated',hold=v.source==='unresolved',ok=qualifies(v);
+  const title=done?(yes?'The service is now owed.':'The promises have lapsed.'):hold?'Two records disagree.':v.source==='checked'?'The cutoff record is ready.':ok?'Enough for now.':'Below target for now.';
+  const verdict=done?(yes?'Met at cutoff':'Released'):hold?'Unverified':v.source==='live'?'Check at cutoff':ok?'Met':'Below target';
+  const next=done?(yes?'The organization must now provide a year of service. Each buyer keeps the terms they accepted. Collections, delivery and renewals still need evidence.':'The agreed condition was never established in time. No buyer owes a payment. Any held funds need a separate, confirmed return.'):hold?'Earlier indications are unsafe to rely on. The agreed independent reviewer must reconcile the cutoff record or let the commitments lapse at the fallback deadline.':v.source==='checked'?'The reviewer has established which commitments counted at the deadline. The authorized service manager can apply that result.':'The organization has reserved the capacity and can commit if the condition is met at the cutoff. Until then, buyers can withdraw under the sample terms.';
+  return brief('Organizer view · Conditional subscriptions',title,'Several buyers will jointly fund a year of workflow upgrade checks if eligible commitments reach €12,000. Each wants to keep its own price private.',next,
+   card('Buyer view · Example result','One year of support',line('Funding condition',verdict)+line('Your commitment',done?(yes?'In force':'Released'):'Conditional')+line('Other buyers’ terms','Private')+line('Service',done?(yes?'Owed':'Not activated'):hold?'Decision held':'Conditional'),
+   'An administrator could attest to the total. A private proof could let buyers check the threshold without seeing other subscriptions. Show buyers the result at cutoff only. This simulation creates no proof.'));
+ }
+ const ledger=v.method==='ledger',final=v.settled==='confirmed',pending=v.settled==='pending',refund=v.proof==='refund';
+ const name=final?(refund?'Refund confirmed.':'Payment confirmed.'):pending?'Settlement is still unconfirmed.':v.proof==='missing'?'The receipt is missing.':v.proof==='uncertain'?'An objection may be missing.':v.proof==='disputed'?'The specialist and client disagree.':v.proof==='received'?'The report arrived.':v.proof!=='none'?(refund?'A refund can be requested.':'The specialist can claim payment.'):v.offer==='funded'?'The fee is set aside.':v.offer==='verified'?'The offer checks out.':v.offer==='questioned'?'Authority is uncertain.':'Would you take the job?';
+ const funding=final?(refund?'Returned to client':'Paid to specialist'):pending?'Awaiting confirmation':v.offer==='funded'?'€700 equivalent reserved':'Unconfirmed';
+ const text=final?'The provider or ledger confirmed the outcome for this exact offer. The same claim cannot be released a second time.':pending?'Someone submitted a request. Checking its outcome comes before any retry.':v.proof==='missing'?'Check whether the agreed independent recipient recorded a timely filing. Without that evidence, either party can ask the reviewer to assess what happened. Payment and refund both wait.':v.proof==='uncertain'?'The deadline passed, but the parties disagree about a timely objection. Both release and refund must wait for the agreed evidence.':v.proof==='disputed'&&v.alternate?'The agreed alternate has the private evidence. An open dispute still blocks payment or refund until a ruling.':v.proof==='disputed'?'A neutral reviewer checks the private evidence. The clock cannot settle a case with an open dispute.':v.proof==='received'?'A private receipt starts the agreed review period. It says nothing about the quality of the review or hours spent.':v.proof!=='none'?'The release condition is satisfied. A separate submission and confirmation are still needed.':v.offer==='funded'?'The agreement survives the hiring agent’s departure. The specialist can file the report and invoice directly with the agreed independent recipient.':'A company you have never worked with offers a fixed fee of €700 for an architecture review. Its AI representative sent the offer.';
+ return brief('Independent specialist · Fixed fee example',name,text,ledger?'A blockchain could let either party check reserved assets and the release rules independently. The payment asset and conversion would need agreement.':'A trusted intermediary can hold the fee, record a claim and settle it under agreed terms. Both parties must accept the intermediary.',
+ card('Illustrative route',ledger?'Conditional settlement':'Trusted intermediary',line('Offer authority',({draft:'Unchecked',verified:'Verified',questioned:'On hold',funded:'Verified at acceptance'})[v.offer])+line('Hiring agent',v.retired?'Departed':'In role')+line('Funding',funding)+line('Review',({none:'No receipt',missing:'Checking delivery',received:'Received',uncertain:'Checking objections',accepted:'Accepted',disputed:v.alternate?'Disputed · Alternate':'Disputed',eligible:'Window closed',award:'Specialist prevails',refund:'Client prevails'})[v.proof]),'Only the offer, review terms and funding evidence belong in the specialist’s view. The rest of the company budget stays private.'));
+}
+function assurance(v){
+ const ledger=v.method==='ledger';
+ const method=ledger?'With conditional settlement the specialist could inspect the reserved asset, permitted recipient, dispute restrictions and release conditions independently. An eligible claimant or service still has to submit a transaction.':'With a trusted intermediary both parties rely on the provider to hold the agreed funds, honor the review window and process a release or refund. Each needs a way to file directly with that provider.';
+ return '<details class="terms"><summary>What can the specialist verify?</summary><p>'+method+'</p><p>In both examples the company confirms the precise offer independently. The specialist files the private review and invoice with an agreed recipient. A verified receipt starts the review period. A timely objection goes to a neutral reviewer or the named alternate.</p><p>The parties keep the claim instructions outside this workspace. Neither settlement route can judge the review’s quality.</p></details>';
+}
+function paint(focus){
+ const i=tab,log=logs[i],v=fromLog(i,log),choices=options(i,v);
+ const events=[];let prior=startCase(i);
+ for(const code of log){
+  const item=options(i,prior).find(a=>a.code===code&&!a.reason);
+  if(!item)continue;
+  events.push(item);
+  prior=applyEvent(i,prior,code);
+ }
+ const blocked=choices.filter(a=>a.reason);
+ q('nav').innerHTML=cases.map((label,j)=>`<button data-tab="${j}" aria-pressed="${i===j}">${label}</button>`).join('');
+ q('main').innerHTML=view(i,v)+(i===4?assurance(v):'')+`<section class="event"><div class="row"><div class="kicker">Simulate the next event</div><span class="small">Case ${i+1} of ${cases.length}</span></div>
+ <div class="actions">${choices.filter(a=>!a.reason).map((a,j)=>`<button data-event="${a.code}" class="${j?'secondary':'primary'}">${a.label}</button>`).join('')||'<span>End of this path. Reset the example to explore another outcome.</span>'}</div>
+ ${blocked.map(a=>`<div class="prevent"><strong>Blocked · ${a.label}</strong> ${a.reason}</div>`).join('')}</section>
+ <div class="trail"><h3>Case history</h3><div role="status">${events.length?events.slice(-1).map(a=>`<b>${a.label}</b> · ${a.desc}`).join(''):'No events simulated yet.'}</div>
+ ${events.length>1?`<details><summary>Earlier events (${events.length-1})</summary><ol>${events.slice(0,-1).map(a=>`<li><strong>${a.label}.</strong> ${a.desc}</li>`).join('')}</ol></details>`:''}</div>`;
+ if(focus){const el=q(focus);if(el)el.focus({preventScroll:true})}
+}
+onAction('click',e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.hasAttribute('data-tab')){tab=Number(b.dataset.tab);if(location.hash){try{history.replaceState(null,'','#'+sections[tab])}catch{}}paint('[data-tab="'+tab+'"]');return}
+ if(b.id==='reset')logs[tab]=[];
+ else if(b.dataset.event&&options(tab,fromLog(tab,logs[tab])).some(a=>a.code===b.dataset.event&&!a.reason))logs[tab].push(b.dataset.event);
+ else return;
+ paint('h1');if(window.innerWidth<821)q('main').scrollIntoView({block:'start'});
+});
+paint();
+</script>
+</body>
+</html>

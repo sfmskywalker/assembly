@@ -1,0 +1,106 @@
+<div id="ao-music-decision">
+  <style>
+    #ao-music-decision {display:grid; gap:14px; min-width:0}
+    #ao-music-decision .intro {padding-right:84px}
+    #ao-music-decision .question {display:grid; gap:4px}
+    #ao-music-decision .policy {display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); column-gap:18px; row-gap:12px; align-items:center}
+    #ao-music-decision .trace {display:flex; align-items:baseline; gap:8px; line-height:1.45}
+    #ao-music-decision .trace::before {content:""; flex:0 0 7px; height:7px; transform:translateY(-1px); border-radius:50%; background:var(--border)}
+    #ao-music-decision .trace[data-review="yes"]::before {background:var(--viz-series-1)}
+    #ao-music-decision .trace[data-review="yes"] {font-weight:500}
+    #ao-music-decision .outcome {display:grid;gap:7px;align-content:start}
+    #ao-music-decision .resultline {display:flex;gap:9px;align-items:flex-start}
+    #ao-music-decision .resultline > span:first-child {margin-top:2px;flex-shrink:0}
+    @media(max-width:520px){#ao-music-decision .policy{grid-template-columns: minmax(0,1fr);row-gap:5px} #ao-music-decision .trace{margin-bottom:8px}}
+  </style>
+  <div class="intro question">
+    <div class="text-small text-muted">Game studio · Example agreement</div>
+    <h3>Can the producer finalize the score?</h3>
+  </div>
+  <div class="policy">
+    <label class="form-label">Organization policy
+      <select class="form-select" id="ao-org">
+        <option value="usual">Director review by default</option>
+        <option value="mandatory">Director review required</option>
+        <option value="delegate">Producer decides by default</option>
+      </select>
+    </label>
+    <div class="trace" id="ao-org-reason"></div>
+    <label class="form-label">Client agreement
+      <select class="form-select" id="ao-client">
+        <option value="nera">Nera · Approval required</option>
+        <option value="aster">Aster · Studio decides</option>
+        <option value="inhouse">Internal · No client</option>
+      </select>
+    </label>
+    <div class="trace" id="ao-client-reason"></div>
+    <label class="form-label">Project choice
+      <select class="form-select" id="ao-project">
+        <option value="producer">Producer decides</option>
+        <option value="lead">Creative lead approval</option>
+        <option value="inherit">Use studio default</option>
+      </select>
+    </label>
+    <div class="trace" id="ao-project-reason"></div>
+  </div>
+  <hr>
+  <div class="outcome" role="status" aria-live="polite" aria-atomic="true">
+    <div class="resultline"><span aria-hidden="true"><i data-lucide="audio-lines"></i></span><div class="question"><h3 id="ao-result"></h3><div id="ao-route"></div></div></div>
+    <div class="resultline"><span aria-hidden="true"><i data-lucide="check"></i></span><span>Private cuts and playtesting can continue.</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("ao-music-decision");
+  const find = id => root.querySelector("#ao-" + id);
+  const fields = ["org", "client", "project"];
+  const initial = {org:"usual", client:"nera", project:"producer"};
+  const reason = (id, text, needed) => {
+    const node = find(id + "-reason");
+    node.textContent = text;
+    node.dataset.review = needed ? "yes" : "no";
+  };
+  function display() {
+    const org = find("org").value;
+    const client = find("client").value;
+    const project = find("project").value;
+    const director = org === "mandatory" || (org === "usual" && project === "inherit");
+    const approval = client === "nera";
+    const lead = project === "lead";
+    const parties = [];
+    if (director) parties.push("the studio director");
+    if (approval) parties.push("Nera’s music director");
+    if (lead) parties.push("the project’s creative lead");
+    reason("org", org === "mandatory" ? "The director must approve on every project." :
+      org === "delegate" ? "The studio delegates the choice to the producer." :
+      director ? "The project keeps the director’s review." : "This project replaces the usual director review.",director);
+    reason("client", approval ? "Nera retains final approval of the music." :
+      client === "aster" ? "Aster delegates the choice to the studio." : "No client approval applies.",approval);
+    reason("project",lead ? "The project adds a creative lead’s approval." :
+      project === "inherit" ? "No local change to the studio’s practice." :
+      org === "mandatory" ? "The producer cannot waive a required review." :
+      approval ? "The producer can choose what to submit to Nera." : "The producer can make the final choice.",lead);
+    find("result").textContent = parties.length === 0 ? "Yes, the producer can decide" :
+      parties.length === 1 ? "One approval required" : parties.length === 2 ? "Two approvals required" : "Three approvals required";
+    find("route").textContent = parties.length ? "Send the selected take to " + new Intl.ListFormat("en",{style:"long",type:"conjunction"}).format(parties) + "." :
+      "The team can use the selected take as the final score.";
+  }
+  function restore(state) {
+    const saved = state?.privateContent?.example;
+    fields.forEach(id => {
+      const field = find(id);
+      field.value = [...field.options].some(o => o.value === saved?.[id]) ? saved[id] : initial[id];
+    });
+    display();
+  }
+  fields.forEach(id => find(id).addEventListener("change", () => {
+    display();
+    const example = Object.fromEntries(fields.map(key => [key, find(key).value]));
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{example}})?.catch(() => {});
+  }));
+  window.addEventListener("openai:set_globals", event => {
+    if (event.detail?.globals && "widgetState" in event.detail.globals) restore(event.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

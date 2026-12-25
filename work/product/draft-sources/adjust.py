@@ -1,0 +1,46 @@
+from pathlib import Path
+p=Path('app.js')
+s=p.read_text()
+def fix(a,b):
+ global s
+ assert a in s,a
+ s=s.replace(a,b)
+fix("['work','Work','Layers'],","['work','Work','Layers'],['obligations','Commitments','ListChecks'],")
+fix("['validation','Buyer validation'],","['validation','Buyer validation'],['replay','CEO replay'],['update','Template update'],")
+fix('...otherNav.slice(1,3)','...otherNav.slice(1,5)')
+fix('otherNav.slice(3,5)','otherNav.slice(5,7)')
+fix("const ownerPages={brief,","const ownerPages={replay,obligations,update:updateTemplate,brief,")
+fix("function render(){","function render(){stopPlay();")
+fix("if(r==='gallery')tiles();","if(r==='gallery')tiles();if(r==='replay')drawPlay();")
+fix("if(k==='map')return map();","""if(k==='map')return map();
+ if(k==='play'){if(playing)stopPlay();else {if(playAt===replayData().length-1)playAt=0;playing=true}return drawPlay()}
+ if(k==='jumpStep'){stopPlay();playAt=+v;return drawPlay()}
+ if(k==='adopt'){o.adopted=true;event('Adopted the research practice from version 1.1. No new access granted.');return redraw('Practice added')}""")
+fix("if(ev.target.id==='scenario')","if(ev.target.id==='ending'){stopPlay();ending=ev.target.value;playAt=0;return drawPlay()}\n if(ev.target.id==='scenario')")
+fix("btn('ask','Ask '+t.lead,'MessageCircle','txt'))","elsa()?link('replay','Watch the CEO','Play'):btn('ask','Ask '+t.lead,'MessageCircle','txt'))")
+fix("panel('What happens next',elsa()?", "panel('What happens next',elsa()?")
+fix("jump('opps','Four other opportunities','See what was deferred and why.')", "jump('opps','Four other opportunities','See what was deferred and why.')+actions(btn('ask','Ask '+t.lead,'MessageCircle','txt'))")
+fix("panel('Design replay',picker())","panel('Design replay',picker()+actions(link('replay','Watch the CEO','Play')))")
+fix("panel('Ongoing work','<p>Pausing", "elsa()?panel('Template version',row('Open-source venture',o.adopted?'1.1 adopted':'1.0 active',link('update','Compare'))):'',panel('Ongoing work','<p>Pausing")
+fix("if(['offer','response'].includes(r))s.current=0;","if(['offer','response'].includes(r)&&!elsa())s.current=0;")
+fix("if(v==='offer')s.current=0;", "if(v==='offer'&&!elsa())s.current=0;")
+fix("s.current=0;if(v==='brief')s.signed=true;", "s.current=0;if(v==='brief')s.signed=true;")
+fix("o.stage=v;o.mode=v==='research'?'read':v==='resolved'?'ask':'pool';o.choice='none';o.response='none';o.scope='standard';o.projectRule='inherit';o.delegate='team';o.feed=true;o.own=false;o.paused=false;event('Opened simulated scene · '+stages[v]+'. Sample authority and role settings restored.');", """if(s.current!==0){s.current=0;return setScene(v)}o.stage=v;o.choice='none';o.response='none';event('Opened simulated scene · '+stages[v]+'. Workspace policies preserved.');""")
+fix("Each scene is an independent example with its own assumed authority. Changing scenes replaces this sample buyer’s response.","Scenes use the example organization. Changing scenes resets its sample response and decision. Your own team stays unchanged.")
+fix("const stages={research:'Public research only'","const stages={research:'Initial evidence'")
+fix("o.projectRule==='inherit'&&o.delegate==='team'","(o.projectRule==='team'||o.projectRule==='inherit'&&o.delegate==='team')")
+fix("const t=templates[s.selected],v=r==='verify'", "const t=templates[s.selected],v=r==='verify'")
+fix("head('Private invitation · Sample buyer','Trace the exact child run'", "head('Private invitation · Sample buyer',current==='response'?'My response':'Trace the exact child run'")
+fix("row('Open Source Ventures','Example provider", "row(e(o.name),'Example provider")
+fix("!active?note('Unavailable in this scene','This example has no open invitation for Northbank. '+btn('newBuyerScene','Preview an open offer','ArrowRight','txt'),'amber'):approved?", """!active&&!approved?note('No new invitations',x.open?'New invitations are paused or restricted by the current agreement. Existing buyers keep their withdrawal rights.':'This scene has no open invitation. '+btn('newBuyerScene','Preview an open offer','ArrowRight','txt'),'amber'):approved?""")
+fix("if(k==='respond'){o.response=v;", "if(k==='respond'){o.response=v;")
+fix("if(r==='response'&&$('.columns>div:last-child'))$('.columns>div:last-child').scrollIntoView({block:'start'});else scrollTo(0,0);","scrollTo(0,0);")
+fix("if(k==='confirmReset'){s=init();", "if(k==='confirmReset'){s=init();playAt=0;ending='won';")
+fix("const ggg", "") if False else None
+fix("s.orgs.push({...s.draft,notes:[]","s.orgs.push({...s.draft,feed:false,notes:[]")
+fix("if(k==='research'&&!o.feed){st[0]='The source is disconnected.';st[1]='I kept the previous findings as a dated snapshot. I can check related evidence, but I cannot claim a fresh scan.';st[2]='Await source access'}","""if(k==='research'&&!o.feed){st[0]='I have the brief. The source is still off.';st[1]='I can review the example evidence already here. A fresh check needs read access to public issues and discussions.';st[2]='Connect a public source'}""")
+fix("jump('work',o.paused?'Unfinished obligations':x.next", "jump(!o.feed&&x.k==='research'?'sources':'work',o.paused?'Unfinished obligations':x.next")
+fix("o.feed?'Disconnect source':'Restore sample source'","o.feed?'Disconnect source':'Connect sample source'")
+fix("x.k==='research'?note('Evidence pending'", "x.k==='research'?note('Evidence pending'")
+fix("const ownerPages=",Path('extras.js').read_text()+"\nconst ownerPages=")
+p.write_text(s)
