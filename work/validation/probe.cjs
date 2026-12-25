@@ -1,6 +1,6 @@
-const {chromium}=require('/Users/sipke/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url'),{resolve}=require('node:path');
-const executablePath='/Users/sipke/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell';
+const executablePath=process.env.ASSEMBLY_CHROMIUM_PATH || undefined;
 const openBrowser=()=>chromium.launch({executablePath,headless:true});
 module.exports={chromium,executablePath,openBrowser,url:(file)=>pathToFileURL(resolve(file)).href};
 if(require.main===module) (async()=>{
