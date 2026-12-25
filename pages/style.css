@@ -1,0 +1,120 @@
+@font-face {
+  font-family: DM;
+  src: url("assets/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: News;
+  src: url("assets/newsreader-latin-standard-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color: #132f35;
+  background: #f8f8f4;
+  font: 16px/1.5 DM, system-ui, sans-serif;
+  --line: #dce1dc;
+  --pine: #0b6358;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  width: min(1050px, 100%);
+  margin-inline: auto;
+  padding: clamp(32px, 7vw, 88px) clamp(18px, 5vw, 54px) 30px;
+}
+
+h1, h2, p { margin: 0; }
+header { margin-bottom: clamp(26px, 4vw, 46px); }
+
+.eyebrow {
+  color: var(--pine);
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  font: 480 2.15rem/1.04 News, Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+h1 { margin-top: 12px; font-size: clamp(3.35rem, 8vw, 6rem); }
+.intro { color: #425d60; font-size: clamp(1.05rem, 2.3vw, 1.35rem); }
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(15px, 3vw, 26px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(17px, 3vw, 27px);
+}
+
+.details p {
+  margin: 9px 0 23px;
+  color: #425d60;
+  max-width: 39ch;
+}
+
+a { color: var(--pine); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid #b05d13; outline-offset: 4px; }
+
+.button {
+  margin-top: auto;
+  border-radius: 7px;
+  padding: 10px 14px;
+  color: white;
+  background: var(--pine);
+  font-size: .92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover { background: #0c4842; }
+.button span { margin-left: .3em; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 29px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: .86rem;
+  color: #425d60;
+}
+
+@media (max-width: 605px) {
+  .previews { grid-template-columns: 1fr; }
+  .card img { aspect-ratio: 16 / 7; }
+}

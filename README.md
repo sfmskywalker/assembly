@@ -4,11 +4,13 @@ Assembly is a design for running organizations with people and AI agents. A foun
 
 ## Start here
 
+[Open the live Assembly preview](https://sfmskywalker.github.io/assembly/).
+
 | Explore | What you’ll find |
 |---|---|
-| [Platform walkthrough](outputs/platform-walkthrough.html) | The interactive founder, sponsor and administrator mockups. Open the downloaded HTML in a browser. |
-| [Talk to Iris](outputs/platform-walkthrough.html#iris) | Turn a creative idea into a staffed studio project and return for the first study. |
-| [Interactive brochure](outputs/autonomous-organizations.html) | The platform, example organizations and the proposed shared economy. Download the HTML to use it offline. |
+| [Platform walkthrough](https://sfmskywalker.github.io/assembly/outputs/platform-walkthrough.html) | The interactive founder, sponsor and administrator mockups. |
+| [Talk to Iris](https://sfmskywalker.github.io/assembly/outputs/platform-walkthrough.html#iris) | Turn a creative idea into a staffed studio project and return for the first study. |
+| [Interactive brochure](https://sfmskywalker.github.io/assembly/outputs/autonomous-organizations.html) | The platform, example organizations and the proposed shared economy. |
 | [Functional design](outputs/functional-design.md) | The product model, rules and decision record. |
 | [Screen guide](outputs/platform-screens.md) | Prototype journeys, interactions and validation findings. |
 | [Fund an Elsa Feature](outputs/fund-an-elsa-feature.html) | A research-backed example of an organization exploring pooled funding. |
@@ -25,3 +27,5 @@ The examples are simulations. The interactive walkthroughs run in a browser and 
 - [exhibits](exhibits) contains the four interactive exhibits originally used in the design conversation.
 
 Run `python3 work/product/build.py` from the repository root to rebuild the offline platform walkthrough. See the [walkthrough source notes](work/product/README.md) for the browser checks. The original source interview is kept in its own workspace.
+
+GitHub Pages publishes the preview from `main` through [the Pages workflow](.github/workflows/pages.yml). [The packaging script](pages/package.sh) copies the landing page, both HTML previews and their assets. For a local preview, run `sh pages/package.sh /tmp/assembly-site` and open the resulting `index.html`.
